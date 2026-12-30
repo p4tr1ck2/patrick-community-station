@@ -40,7 +40,10 @@ const canonical = new URL(Astro.url.pathname, siteOrigin).href;
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href="/rss.xml" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#031a2d" media="(prefers-color-scheme: dark)" />
@@ -52,12 +55,14 @@ const canonical = new URL(Astro.url.pathname, siteOrigin).href;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content={new URL('/images/og-cover.jpg', siteOrigin).href} />
     {type === 'article' && publishedTime && (
       <meta property="article:published_time" content={publishedTime.toISOString()} />
     )}
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL('/images/og-cover.jpg', siteOrigin).href} />
 
     <script is:inline>
       (function () {

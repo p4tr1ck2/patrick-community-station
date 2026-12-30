@@ -4343,3 +4343,96 @@ html.is-navigating main a.is-pressed {
   margin-left: auto;
   margin-right: auto;
 }
+
+/* ==========================================================================
+   Brand logos
+   ========================================================================== */
+.utility-logo {
+  display: block;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex: none;
+}
+
+.brand {
+  gap: 10px;
+}
+
+.brand-logo {
+  display: block;
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  flex: none;
+}
+
+.brand-logo-dark {
+  display: none;
+}
+
+html[data-theme="dark"] .brand-logo-light {
+  display: none;
+}
+
+html[data-theme="dark"] .brand-logo-dark {
+  display: block;
+}
+
+body.nav-open .brand-logo-light {
+  display: none;
+}
+
+body.nav-open .brand-logo-dark {
+  display: block;
+}
+
+.brand-name {
+  white-space: nowrap;
+}
+
+.mobile-nav-logo {
+  display: block;
+  width: 188px;
+  max-width: 70%;
+  height: auto;
+}
+
+.footer-brand {
+  display: block;
+  margin-bottom: 18px;
+}
+
+.footer-logo {
+  display: block;
+  width: 174px;
+  height: auto;
+}
+
+.about-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.about-brand img {
+  width: min(360px, 82%);
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .brand-name {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .brand-logo {
+    width: 40px;
+    height: 40px;
+  }
+}

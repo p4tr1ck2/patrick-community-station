@@ -14,8 +14,8 @@ function isActive(item: (typeof NAV)[number]): boolean {
 <div class="utility-bar">
   <div class="utility-inner">
     <span class="utility-note">
-      <span class="utility-mark" aria-hidden="true">{SITE.mark}</span>
-      {SITE.name} · {SITE.nameEn}
+      <img class="utility-logo" src="/logos/emblem-white.png" alt="" width="22" height="22" />
+      {SITE.name}
     </span>
     <div class="utility-links">
       <a href="/translations/">译文库</a>
@@ -28,11 +28,9 @@ function isActive(item: (typeof NAV)[number]): boolean {
 <header class="site-header" data-header>
   <div class="header-inner">
     <a class="brand" href="/" aria-label={`${SITE.name} 首页`}>
-      <span class="brand-mark" aria-hidden="true">{SITE.mark}</span>
-      <span class="brand-text">
-        <span class="brand-name">{SITE.name}</span>
-        <span class="brand-sub">{SITE.nameEn} · Translations</span>
-      </span>
+      <img class="brand-logo brand-logo-light" src="/logos/emblem-navy.png" alt="" width="44" height="44" />
+      <img class="brand-logo brand-logo-dark" src="/logos/emblem-white.png" alt="" width="44" height="44" />
+      <span class="brand-name">{SITE.name}</span>
     </a>
 
     <nav class="primary-nav" aria-label="主导航">
@@ -80,7 +78,7 @@ function isActive(item: (typeof NAV)[number]): boolean {
 
 <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航">
   <div class="mobile-nav-head">
-    <span class="label label-on-dark">Menu / {SITE.nameEn}</span>
+    <img class="mobile-nav-logo" src="/logos/wordmark-white.png" alt={SITE.name} width="188" height="46" />
   </div>
   <ul class="mobile-nav-list">
     {

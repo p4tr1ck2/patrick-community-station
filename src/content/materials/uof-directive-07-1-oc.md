@@ -1,0 +1,12 @@
+---
+title: "武力使用指令 07.1：胡椒喷雾（OC）"
+date: 2025-02-01
+summary: "OC 胡椒喷雾的适用情形、使用方式与事后处置。"
+tags: ["训练与教育", "FTSU", "战术指令"]
+draft: false
+materialType: original
+source: "LAPD"
+license: "LAPD 公开资料，版权归洛杉矶警察局所有"
+pdf: "/pdfs/materials/uof-directive-07-1-oc.pdf"
+---
+

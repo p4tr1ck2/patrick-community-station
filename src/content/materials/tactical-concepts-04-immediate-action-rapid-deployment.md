@@ -1,0 +1,12 @@
+---
+title: "战术概念 04：立即行动与快速部署"
+date: 2023-04-01
+summary: "突发枪击等事件中的立即行动与快速部署原则。"
+tags: ["训练与教育", "FTSU", "战术概念"]
+draft: false
+materialType: original
+source: "LAPD"
+license: "LAPD 公开资料，版权归洛杉矶警察局所有"
+pdf: "/pdfs/materials/tactical-concepts-04-immediate-action-rapid-deployment.pdf"
+---
+

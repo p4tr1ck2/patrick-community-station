@@ -1,0 +1,12 @@
+---
+title: "战术概念 15：战术脱离接触"
+date: 2025-10-01
+summary: "从战术接触中有序脱离的时机与原则。"
+tags: ["训练与教育", "FTSU", "战术概念"]
+draft: false
+materialType: original
+source: "LAPD"
+license: "LAPD 公开资料，版权归洛杉矶警察局所有"
+pdf: "/pdfs/materials/tactical-concepts-15-tactical-disengagement.pdf"
+---
+

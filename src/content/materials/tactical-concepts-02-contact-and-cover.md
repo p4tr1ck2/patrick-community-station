@@ -1,0 +1,12 @@
+---
+title: "战术概念 02：接触与掩护"
+date: 2022-11-01
+summary: "接触警员与掩护警员的职责分工与协同。"
+tags: ["训练与教育", "FTSU", "战术概念"]
+draft: false
+materialType: original
+source: "LAPD"
+license: "LAPD 公开资料，版权归洛杉矶警察局所有"
+pdf: "/pdfs/materials/tactical-concepts-02-contact-and-cover.pdf"
+---
+

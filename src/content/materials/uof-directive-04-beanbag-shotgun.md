@@ -1,0 +1,12 @@
+---
+title: "武力使用指令 04：豆袋霰弹枪"
+date: 2023-09-01
+summary: "豆袋霰弹枪的授权、使用条件与安全要求。"
+tags: ["训练与教育", "FTSU", "战术指令"]
+draft: false
+materialType: original
+source: "LAPD"
+license: "LAPD 公开资料，版权归洛杉矶警察局所有"
+pdf: "/pdfs/materials/uof-directive-04-beanbag-shotgun.pdf"
+---
+

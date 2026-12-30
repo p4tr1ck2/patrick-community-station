@@ -1,0 +1,12 @@
+---
+title: "战术概念 07：战术性降级处置"
+date: 2024-05-01
+summary: "利用时间、距离与掩护实现战术降级处置。"
+tags: ["训练与教育", "FTSU", "战术概念"]
+draft: false
+materialType: original
+source: "LAPD"
+license: "LAPD 公开资料，版权归洛杉矶警察局所有"
+pdf: "/pdfs/materials/tactical-concepts-07-tactical-de-escalation.pdf"
+---
+

@@ -1,0 +1,12 @@
+---
+title: "武力使用指令 13：掩护射击"
+date: 2024-11-01
+summary: "掩护射击的适用条件、指挥与报告要求。"
+tags: ["训练与教育", "FTSU", "战术指令"]
+draft: false
+materialType: original
+source: "LAPD"
+license: "LAPD 公开资料，版权归洛杉矶警察局所有"
+pdf: "/pdfs/materials/uof-directive-13-cover-fire.pdf"
+---
+

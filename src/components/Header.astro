@@ -1,0 +1,109 @@
+---
+import { NAV, SITE } from '../config';
+import Icon from './Icon.astro';
+
+const path = Astro.url.pathname;
+
+function isActive(item: (typeof NAV)[number]): boolean {
+  if (item.href === '/') return path === '/';
+  const prefixes = Array.isArray(item.match) ? item.match : [item.match ?? item.href];
+  return prefixes.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
+}
+---
+
+<div class="utility-bar">
+  <div class="utility-inner">
+    <span class="utility-note">
+      <span class="utility-mark" aria-hidden="true">{SITE.mark}</span>
+      {SITE.name} · {SITE.nameEn}
+    </span>
+    <div class="utility-links">
+      <a href="/translations/">译文库</a>
+      <a href="/articles/">文章</a>
+      <a href="/rss.xml">RSS</a>
+    </div>
+  </div>
+</div>
+
+<header class="site-header" data-header>
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label={`${SITE.name} 首页`}>
+      <span class="brand-mark" aria-hidden="true">{SITE.mark}</span>
+      <span class="brand-text">
+        <span class="brand-name">{SITE.name}</span>
+        <span class="brand-sub">{SITE.nameEn} · Translations</span>
+      </span>
+    </a>
+
+    <nav class="primary-nav" aria-label="主导航">
+      {
+        NAV.map((item) => {
+          const active = isActive(item);
+          return (
+            <a
+              class:list={['nav-link', { 'is-active': active }]}
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-btn hide-md" href="/search/" aria-label="搜索" title="搜索">
+        <Icon name="search" size={20} />
+      </a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="切换主题" title="切换主题">
+        <span class="theme-icon theme-icon-light"><Icon name="sun" size={19} /></span>
+        <span class="theme-icon theme-icon-dark"><Icon name="moon" size={19} /></span>
+        <span class="theme-icon theme-icon-system"><Icon name="monitor" size={19} /></span>
+      </button>
+      <a class="btn-cta" href={SITE.email ? `mailto:${SITE.email}` : '/about/'}>联系</a>
+      <button
+        class="menu-toggle"
+        type="button"
+        data-mobile-toggle
+        aria-controls="mobile-nav"
+        aria-expanded="false"
+        aria-label="打开导航"
+      >
+        <span class="menu-toggle-box" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-scrim" data-mobile-scrim aria-hidden="true"></div>
+
+<nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航">
+  <div class="mobile-nav-head">
+    <span class="label label-on-dark">Menu / {SITE.nameEn}</span>
+  </div>
+  <ul class="mobile-nav-list">
+    {
+      NAV.map((item, index) => {
+        const active = isActive(item);
+        return (
+          <li>
+            <a
+              class:list={['mobile-nav-link', { 'is-active': active }]}
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+            >
+              <span class="mobile-nav-index">{String(index + 1).padStart(2, '0')}</span>
+              <span class="mobile-nav-label">{item.label}</span>
+              <Icon name="arrow-up-right" size={20} />
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+  <div class="mobile-nav-foot">
+    <span>{SITE.name}</span>
+    <span>{SITE.nameEn} © {new Date().getFullYear()}</span>
+  </div>
+</nav>

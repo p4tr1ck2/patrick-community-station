@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { getMaterials } from '../../lib/posts';
+
+const materials = await getMaterials();
+---
+
+<BaseLayout title="资料" description="资料">
+  <div class="container">
+    <header class="page-head">
+      <div class="page-head-main">
+        <h1 class="page-title">资料</h1>
+      </div>
+      <span class="page-stat"><strong>{materials.length}</strong><span>条资料</span></span>
+    </header>
+
+    {materials.length > 0 ? <PostList posts={materials} /> : <div class="empty-state">暂无资料</div>}
+  </div>
+</BaseLayout>

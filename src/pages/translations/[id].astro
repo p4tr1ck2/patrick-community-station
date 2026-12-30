@@ -1,0 +1,246 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import PdfReader from '../../components/PdfReader.astro';
+import PdfCover from '../../components/PdfCover.astro';
+import Giscus from '../../components/Giscus.astro';
+import { SITE } from '../../config';
+import {
+  formatDateShort,
+  getAllPosts,
+  getNeighbors,
+  tagUrl,
+  type TranslationEntry,
+} from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('translations', ({ data }) => import.meta.env.DEV || !data.draft);
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: TranslationEntry;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const data = entry.data;
+const url = `/translations/${entry.id}/`;
+const posts = await getAllPosts();
+const { prev, next } = getNeighbors(posts, url);
+const pairEntry = data.pair ? await getEntry('translations', data.pair) : undefined;
+const tags = data.tags;
+const filename = data.pdf.split('/').pop() ?? 'translation.pdf';
+const sourceHost = (() => {
+  try {
+    return new URL(data.sourceUrl).hostname.replace(/^www\./, '');
+  } catch {
+    return data.sourceUrl;
+  }
+})();
+const downloadName = `${data.title}.pdf`;
+---
+
+<BaseLayout title={data.title} description={data.summary || `译文：${data.title}`} type="article" publishedTime={data.date}>
+  <div class="reading-progress" data-reading-progress aria-hidden="true"><span></span></div>
+
+  <div class="container translation-page">
+    <header class="article-head translation-head">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="/">首页</a>
+        <span class="sep">/</span>
+        <a href="/translations/">译文</a>
+        <span class="sep">/</span>
+        <span class="current">{data.title}</span>
+      </nav>
+
+      <div class="article-head-grid">
+        <div class="article-head-main">
+          <h1 class="article-title" style={`view-transition-name: vt-title-${entry.id}`}>{data.title}</h1>
+          {data.summary && <p class="article-summary">{data.summary}</p>}
+          {tags.length > 0 && (
+            <div class="article-tags">
+              {tags.map((tag) => (
+                <a class="tag" href={tagUrl(tag)}>#{tag}</a>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <aside class="article-meta-block" aria-label="译文信息">
+          <div class="detail-cover" style={`view-transition-name: vt-cover-${entry.id}`}>
+            <PdfCover src={data.pdf} alt={`${data.title} PDF 首页预览`} />
+          </div>
+          <div class="article-meta-row">
+            <span>Type</span>
+            <strong>译文 / PDF</strong>
+          </div>
+          <div class="article-meta-row">
+            <span>Published</span>
+            <strong><time datetime={data.date.toISOString()}>{formatDateShort(data.date)}</time></strong>
+          </div>
+          <div class="article-meta-row">
+            <span>Pages</span>
+            <strong>{data.pdfPages ? `${data.pdfPages} 页` : '见 PDF'}</strong>
+          </div>
+          <div class="article-meta-row">
+            <span>Language</span>
+            <strong>{data.language}</strong>
+          </div>
+          {data.updated && (
+            <div class="article-meta-row">
+              <span>Updated</span>
+              <strong>{formatDateShort(data.updated)}</strong>
+            </div>
+          )}
+        </aside>
+      </div>
+    </header>
+
+    <div class="translation-top">
+      <details class="translation-panel expand-panel" open>
+        <summary>
+          <span class="dash" aria-hidden="true"></span>
+          <span class="expand-label">内容简介</span>
+          <span class="expand-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="prose expand-body">
+          <Content />
+        </div>
+      </details>
+
+      <details class="source-card expand-panel" open>
+        <summary>
+          <span class="dash" aria-hidden="true"></span>
+          <span class="expand-label">原文与授权</span>
+          <span class="expand-icon" aria-hidden="true"></span>
+        </summary>
+        <dl class="source-list expand-body">
+          <div class="source-row">
+            <dt>原文标题</dt>
+            <dd class="source-orig" lang="en">{data.originalTitle}</dd>
+          </div>
+          <div class="source-row">
+            <dt>原作者</dt>
+            <dd>{data.originalAuthor}</dd>
+          </div>
+          <div class="source-row">
+            <dt>出处</dt>
+            <dd>
+              <a href={data.sourceUrl} target="_blank" rel="noopener noreferrer">
+                {data.sourceName || sourceHost}
+                <Icon name="external-link" size={13} />
+              </a>
+            </dd>
+          </div>
+          {data.license && (
+            <div class="source-row">
+              <dt>授权说明</dt>
+              <dd>
+                {data.licenseUrl ? (
+                  <a href={data.licenseUrl} target="_blank" rel="noopener noreferrer">
+                    {data.license}
+                    <Icon name="external-link" size={13} />
+                  </a>
+                ) : (
+                  data.license
+                )}
+              </dd>
+            </div>
+          )}
+          <div class="source-row">
+            <dt>译文</dt>
+            <dd>{SITE.author ? `${SITE.author} · ` : ''}{data.language}</dd>
+          </div>
+          {data.docx && (
+            <div class="source-row">
+              <dt>可编辑版</dt>
+              <dd>
+                <a href={data.docx} download>
+                  Word 文档
+                  <Icon name="download" size={13} />
+                </a>
+              </dd>
+            </div>
+          )}
+          {pairEntry && !pairEntry.data.draft && (
+            <div class="source-row">
+              <dt>其他语言</dt>
+              <dd>
+                <a href={`/translations/${pairEntry.id}/`}>
+                  阅读{pairEntry.data.language}版本
+                  <Icon name="arrow-right" size={13} />
+                </a>
+              </dd>
+            </div>
+          )}
+        </dl>
+      </details>
+    </div>
+
+    <PdfReader src={data.pdf} title={data.title} storageKey={url} filename={filename} />
+
+    <div class="reader-actions">
+      <a class="btn btn-primary" href={data.pdf} download={downloadName}>
+        <Icon name="download" size={17} />
+        下载 PDF
+        {data.pdfPages && <span style="opacity:.75;font-weight:500;">（{data.pdfPages} 页）</span>}
+      </a>
+      <a class="btn btn-outline" href={data.sourceUrl} target="_blank" rel="noopener noreferrer">
+        <Icon name="external-link" size={16} />
+        查看原文
+      </a>
+      {data.docx && (
+        <a class="btn btn-outline" href={data.docx} download>
+          <Icon name="download" size={16} />
+          Word 文档
+        </a>
+      )}
+    </div>
+
+    {
+      (SITE.license || data.license) && (
+        <footer class="article-footer">
+          <div class="license-note">
+            <Icon name="info" size={16} />
+            <span>
+              {SITE.license}
+              {SITE.license && data.license && ' '}
+              {data.license}
+            </span>
+          </div>
+        </footer>
+      )
+    }
+
+    {(prev || next) && (
+      <nav class="post-nav" aria-label="文章导航">
+        {prev ? (
+          <a class="post-nav-item" href={prev.url}>
+            <span class="post-nav-label"><Icon name="arrow-left" size={14} /> 较新一篇</span>
+            <span class="post-nav-title">{prev.title}</span>
+          </a>
+        ) : (
+          <a class="post-nav-item" href="/translations/">
+            <span class="post-nav-label"><Icon name="arrow-left" size={14} /> Index</span>
+            <span class="post-nav-title">返回译文库</span>
+          </a>
+        )}
+        {next ? (
+          <a class="post-nav-item next" href={next.url}>
+            <span class="post-nav-label">较旧一篇 <Icon name="arrow-right" size={14} /></span>
+            <span class="post-nav-title">{next.title}</span>
+          </a>
+        ) : (
+          <a class="post-nav-item next" href="/translations/">
+            <span class="post-nav-label">全部译文 <Icon name="arrow-right" size={14} /></span>
+            <span class="post-nav-title">回到译文库</span>
+          </a>
+        )}
+      </nav>
+    )}
+
+    <Giscus />
+  </div>
+</BaseLayout>

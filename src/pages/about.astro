@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../config';
+---
+
+<BaseLayout title="关于" description="关于">
+  <div class="container">
+    <header class="page-head">
+      <div class="page-head-main">
+        <h1 class="page-title">关于</h1>
+      </div>
+    </header>
+
+    <div class="about-grid">
+      <aside class="profile-side">
+        <div class="profile-card">
+          <div class="profile-head">
+            {
+              SITE.avatar ? (
+                <div class="profile-avatar profile-avatar-photo">
+                  <img src={SITE.avatar} alt={SITE.author || '头像'} width="720" height="863" loading="eager" decoding="async" />
+                </div>
+              ) : (
+                <div class="profile-avatar" aria-hidden="true">{SITE.mark}</div>
+              )
+            }
+            {SITE.author && <h2 class="profile-name">{SITE.author}</h2>}
+            {SITE.handle && <p class="profile-role">@{SITE.handle}</p>}
+          </div>
+          {
+            (SITE.email || SITE.github) && (
+              <div class="profile-links">
+                {SITE.email && (
+                  <a class="profile-link" href={`mailto:${SITE.email}`}>
+                    <Icon name="mail" size={16} />
+                    <span>{SITE.email}</span>
+                  </a>
+                )}
+                {SITE.github && (
+                  <a class="profile-link" href={SITE.github} target="_blank" rel="noopener noreferrer">
+                    <Icon name="link" size={16} />
+                    <span>GitHub</span>
+                  </a>
+                )}
+              </div>
+            )
+          }
+        </div>
+      </aside>
+
+      <div class="about-main">
+        <div class="empty-state">暂无内容</div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

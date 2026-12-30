@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PostList from '../components/PostList.astro';
+import TranslationCard from '../components/TranslationCard.astro';
+import PdfCover from '../components/PdfCover.astro';
+import { SITE } from '../config';
+import { collectTags, formatDateShort, getAllPosts, getTranslations } from '../lib/posts';
+
+const [allPosts, translations] = await Promise.all([getAllPosts(), getTranslations()]);
+const recent = allPosts.slice(0, 6);
+const noteCount = allPosts.length - translations.length;
+const tagCount = collectTags(allPosts).length;
+const featuredSlides = translations.slice(0, 4);
+
+const quickLinks = [
+  { href: '/translations/', icon: 'translate', label: '译文库', sub: 'Translations' },
+  { href: '/materials/', icon: 'folder-open', label: '资料', sub: 'Materials' },
+  { href: '/articles/', icon: 'file', label: '文章', sub: 'Articles' },
+  { href: '/archive/', icon: 'archive', label: '归档', sub: 'Archive' },
+  { href: '/tags/', icon: 'tag', label: '标签', sub: 'Tags' },
+  { href: '/search/', icon: 'search', label: '搜索', sub: 'Search' },
+];
+---
+
+<BaseLayout title={SITE.title} description={SITE.description}>
+  <div class="container">
+    <section class="hero" aria-label="首页">
+      <h1 class="hero-quote">{SITE.tagline || SITE.name}</h1>
+      {SITE.intro && <p class="hero-intro">{SITE.intro}</p>}
+
+      <form class="hero-search" action="/search/" method="get" role="search">
+        <label class="sr-only" for="hero-search-input">搜索</label>
+        <span class="hero-search-icon" aria-hidden="true"><Icon name="search" size={22} /></span>
+        <input
+          id="hero-search-input"
+          name="q"
+          type="search"
+          placeholder="搜索…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="submit">搜索</button>
+      </form>
+
+      <p class="hero-meta">
+        译文 {String(translations.length).padStart(2, '0')} · 笔记 {String(noteCount).padStart(2, '0')} · 标签 {String(tagCount).padStart(2, '0')}
+        <span class="hero-meta-sep">/</span>
+        <a href="/translations/">译文库</a>
+        <a href="/articles/">文章</a>
+      </p>
+    </section>
+  </div>
+
+  {
+    featuredSlides.length > 0 && (
+      <section class="hero-feature-wrap" aria-label="精选译文">
+        <div class="container">
+          <div class="hero-feature" data-hero-slider>
+            <div class="hero-feature-topbar">
+              <span class="hf-label">精选译文</span>
+              {featuredSlides.length > 1 && (
+                <button class="hero-pause" type="button" data-hero-pause aria-label="暂停轮播" title="暂停轮播" aria-pressed="false">
+                  <span class="icon-pause"><Icon name="pause" size={15} /></span>
+                  <span class="icon-play"><Icon name="play" size={15} /></span>
+                </button>
+              )}
+            </div>
+
+            <div class="hero-slider">
+              {featuredSlides.map((post, index) => (
+                <article
+                  class:list={['hero-feature-slide', { 'is-active': index === 0 }]}
+                  data-hero-slide
+                  aria-hidden={index === 0 ? undefined : 'true'}
+                  inert={index !== 0 ? true : undefined}
+                >
+                  <a class="hf-visual" href={post.url} aria-label={post.title}>
+                    {post.pdf && <PdfCover class="hf-cover" src={post.pdf} alt={post.title} />}
+                  </a>
+                  <div class="hf-info">
+                    <div class="hf-meta">
+                      <span>PDF{post.pdfPages ? ` · ${post.pdfPages} 页` : ''}</span>
+                      <span>{formatDateShort(post.date)}</span>
+                      {post.language && <span>{post.language}</span>}
+                    </div>
+                    <h2 class="hf-title">{post.title}</h2>
+                    {post.originalTitle && <p class="hf-orig">{post.originalTitle}</p>}
+                    {post.summary && <p class="hf-summary">{post.summary}</p>}
+                    <div class="hf-foot">
+                      <span class="hf-author">{post.originalAuthor}</span>
+                      <a class="dash-link" href={post.url}>
+                        在线阅读
+                        <Icon name="arrow-right" size={15} />
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            {featuredSlides.length > 1 && (
+              <div class="hero-stage-bottom">
+                <div class="hero-dots" role="group" aria-label="切换译文">
+                  {featuredSlides.map((post, index) => (
+                    <button
+                      type="button"
+                      class:list={['hero-dot', { 'is-active': index === 0 }]}
+                      data-hero-dot
+                      aria-label={post.title}
+                      aria-current={index === 0 ? 'true' : 'false'}
+                    />
+                  ))}
+                </div>
+                <span class="hero-counter" aria-hidden="true">
+                  <span data-hero-current>01</span> / {String(featuredSlides.length).padStart(2, '0')}
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <div class="container">
+    <section class="home-section" aria-labelledby="home-latest">
+      <div class="section-head" data-reveal>
+        <h2 class="section-title" id="home-latest">最近更新</h2>
+        <a class="link-more" href="/articles/">
+          查看全部
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </div>
+      {recent.length > 0 ? <PostList posts={recent} reveal /> : <div class="empty-state">暂无内容</div>}
+    </section>
+
+    {
+      translations.length > 0 && (
+        <section class="home-section" aria-labelledby="home-translations">
+          <div class="section-head" data-reveal>
+            <div>
+              <h2 class="section-title" id="home-translations">译文库</h2>
+            </div>
+            <a class="link-more" href="/translations/">
+              查看全部
+              <Icon name="arrow-right" size={15} />
+            </a>
+          </div>
+          <div class="home-trans-grid">
+            {translations.slice(0, 2).map((post, index) => (
+              <TranslationCard post={post} index={index} reveal />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <section class="home-section" aria-labelledby="home-explore">
+      <div class="section-head" data-reveal>
+        <h2 class="section-title" id="home-explore">快速入口</h2>
+      </div>
+      <div class="quick-grid" data-reveal>
+        {
+          quickLinks.map((item) => (
+            <a class="quick-link" href={item.href}>
+              <span class="quick-icon" aria-hidden="true">
+                <Icon name={item.icon} size={28} strokeWidth={1.6} />
+              </span>
+              <span class="quick-label">{item.label}</span>
+              <span class="quick-sub">{item.sub}</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>

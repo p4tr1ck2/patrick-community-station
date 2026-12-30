@@ -1,0 +1,66 @@
+---
+import type { PostItem } from '../lib/posts';
+import { formatDateShort, materialTypeLabel } from '../lib/posts';
+import Icon from './Icon.astro';
+
+interface Props {
+  posts: PostItem[];
+  reveal?: boolean;
+}
+
+const { posts, reveal = false } = Astro.props;
+---
+
+<div class="post-list">
+  {
+    posts.map((post, index) => (
+      <a
+        class="post-row"
+        href={post.url}
+        data-kind-item={post.kind}
+        data-reveal={reveal ? '' : undefined}
+        style={reveal ? `--reveal-delay: ${Math.min(index, 6) * 60}ms` : undefined}
+      >
+        <time class="post-date" datetime={post.date.toISOString()}>
+          {formatDateShort(post.date)}
+        </time>
+
+        <div class="post-kind">
+          <span
+            class:list={[
+              'badge',
+              post.kind === 'translation' ? 'badge-translation' : post.kind === 'material' ? 'badge-material' : 'badge-note',
+            ]}
+          >
+            {post.kind === 'translation' ? '译文 / PDF' : post.kind === 'material' ? materialTypeLabel(post.materialType) : '笔记'}
+          </span>
+          {post.kind === 'translation' && post.pdfPages && (
+            <span class="post-extra">{post.pdfPages} 页</span>
+          )}
+          {post.kind === 'note' && post.readingMinutes && (
+            <span class="post-extra">约 {post.readingMinutes} 分钟</span>
+          )}
+          {post.kind === 'material' && post.source && (
+            <span class="post-extra">{post.source}</span>
+          )}
+        </div>
+
+        <div class="post-main">
+          <h3 class="post-title">{post.title}</h3>
+          {post.summary && <p class="post-summary">{post.summary}</p>}
+          {post.tags.length > 0 && (
+            <div class="post-tags">
+              {post.tags.map((tag) => (
+                <span class="post-tag">{tag}</span>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <span class="post-arrow" aria-hidden="true">
+          <Icon name="arrow-right" size={16} />
+        </span>
+      </a>
+    ))
+  }
+</div>

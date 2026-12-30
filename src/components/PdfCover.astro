@@ -1,0 +1,22 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+  style?: string;
+}
+
+const { src, alt, class: className, style } = Astro.props;
+---
+
+<div class:list={['pdf-cover', className]} style={style} data-pdf-cover={src} role="img" aria-label={alt}>
+  <canvas aria-hidden="true"></canvas>
+  <span class="pdf-cover-fallback" aria-hidden="true">
+    <span>PDF</span>
+  </span>
+</div>
+
+<script>
+  import { initPdfCovers } from '../scripts/pdf-cover';
+  initPdfCovers();
+</script>

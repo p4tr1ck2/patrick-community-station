@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: p4tr1ck2/patrick-community-station
+  branch: main
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: notes
+    label: 笔记
+    label_singular: 笔记
+    folder: src/content/notes
+    extension: md
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    fields:
+      - { label: 标题, name: title, widget: string }
+      - { label: 日期, name: date, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
+      - { label: 摘要, name: summary, widget: text, required: false }
+      - label: 标签
+        name: tags
+        widget: list
+        required: false
+        field: { label: 标签, name: tag, widget: string }
+      - { label: 首页精选, name: featured, widget: boolean, default: false, required: false }
+      - { label: 草稿, name: draft, widget: boolean, default: false, required: false }
+      - { label: 正文, name: body, widget: markdown, required: false }
+
+  - name: translations
+    label: 译文
+    label_singular: 译文
+    folder: src/content/translations
+    extension: md
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    fields:
+      - { label: 标题, name: title, widget: string }
+      - { label: 日期, name: date, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
+      - { label: 摘要, name: summary, widget: text, required: false }
+      - label: 标签
+        name: tags
+        widget: list
+        required: false
+        field: { label: 标签, name: tag, widget: string }
+      - { label: 首页精选, name: featured, widget: boolean, default: false, required: false }
+      - { label: 草稿, name: draft, widget: boolean, default: false, required: false }
+      - { label: PDF 路径, name: pdf, widget: string, hint: "例如 /pdfs/translations/文件名.pdf；文件需放在 public/pdfs/translations/ 下" }
+      - { label: PDF 页数, name: pdfPages, widget: number, value_type: int, required: false }
+      - { label: 原文标题, name: originalTitle, widget: string }
+      - { label: 原作者, name: originalAuthor, widget: string }
+      - { label: 出处名称, name: sourceName, widget: string, required: false }
+      - { label: 原文链接, name: sourceUrl, widget: string }
+      - { label: 授权说明, name: license, widget: string, required: false }
+      - { label: 授权链接, name: licenseUrl, widget: string, required: false }
+      - { label: 译文语言, name: language, widget: string, default: 中文, required: false }
+      - { label: 其他语言版本 slug, name: pair, widget: string, required: false }
+      - { label: Word 文档路径, name: docx, widget: string, required: false }
+      - { label: 内容简介, name: body, widget: markdown, required: false }
+
+  - name: materials
+    label: 资料
+    label_singular: 资料
+    folder: src/content/materials
+    extension: md
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    fields:
+      - { label: 标题, name: title, widget: string }
+      - { label: 日期, name: date, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
+      - { label: 摘要, name: summary, widget: text, required: false }
+      - label: 标签
+        name: tags
+        widget: list
+        required: false
+        field: { label: 标签, name: tag, widget: string }
+      - { label: 草稿, name: draft, widget: boolean, default: false, required: false }
+      - label: 类型
+        name: materialType
+        widget: select
+        default: reference
+        options:
+          - { label: 转载, value: repost }
+          - { label: 资料, value: reference }
+          - { label: 原文, value: original }
+      - { label: 来源, name: source, widget: string, required: false }
+      - { label: 原作者, name: author, widget: string, required: false }
+      - { label: 外部原文链接, name: externalUrl, widget: string, required: false }
+      - { label: 版权说明, name: license, widget: string, required: false }
+      - { label: 本地 PDF 路径, name: pdf, widget: string, required: false, hint: "可选，例如 /pdfs/materials/文件名.pdf" }
+      - { label: PDF 页数, name: pdfPages, widget: number, value_type: int, required: false }
+      - { label: 正文, name: body, widget: markdown, required: false }

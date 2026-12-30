@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAllPosts, groupByYear, formatDateShort, materialTypeLabel } from '../lib/posts';
+
+const posts = await getAllPosts();
+const groups = groupByYear(posts);
+---
+
+<BaseLayout title="归档" description="归档">
+  <div class="container-narrow">
+    <header class="page-head">
+      <div class="page-head-main">
+        <h1 class="page-title">归档</h1>
+      </div>
+      <span class="page-stat"><strong>{groups.length || 0}</strong><span>个年份</span></span>
+    </header>
+
+    {
+      groups.map((group) => (
+        <section class="archive-year">
+          <h2 class="archive-year-title">
+            {group.year}
+            <small>{group.posts.length} 篇</small>
+          </h2>
+          <div class="archive-list">
+            {group.posts.map((post) => (
+              <a class="archive-item" href={post.url}>
+                <time class="archive-date" datetime={post.date.toISOString()}>
+                  {formatDateShort(post.date)}
+                </time>
+                <span
+                  class:list={[
+                    'badge',
+                    post.kind === 'translation' ? 'badge-translation' : post.kind === 'material' ? 'badge-material' : 'badge-note',
+                  ]}
+                >
+                  {post.kind === 'translation' ? '译文' : post.kind === 'material' ? materialTypeLabel(post.materialType) : '笔记'}
+                </span>
+                <span class="archive-title">{post.title}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+    {groups.length === 0 && <div class="empty-state">暂无内容</div>}
+  </div>
+</BaseLayout>

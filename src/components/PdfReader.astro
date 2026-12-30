@@ -1,0 +1,120 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  src: string;
+  title: string;
+  /** 用于记住上次阅读页码的标识，默认用页面路径 */
+  storageKey?: string;
+  /** 下载时的文件名 */
+  filename?: string;
+}
+
+const { src, title, storageKey = Astro.url.pathname, filename } = Astro.props;
+const downloadName = filename ?? src.split('/').pop() ?? 'document.pdf';
+---
+
+<div
+  class="reader is-loading sidebar-hidden"
+  id="reader"
+  data-pdf-reader
+  data-src={src}
+  data-key={storageKey}
+  data-title={title}
+  role="region"
+  aria-label={`PDF 阅读器：${title}`}
+>
+  <div class="reader-shell">
+    <div class="reader-toolbar" role="toolbar" aria-label="PDF 阅读器工具栏">
+      <div class="tb-group">
+        <button
+          class="reader-btn"
+          type="button"
+          data-action="toggle-sidebar"
+          aria-label="显示或隐藏缩略图"
+          aria-pressed="false"
+          title="缩略图"
+        >
+          <Icon name="panel-left" size={18} />
+        </button>
+      </div>
+      <div class="tb-sep"></div>
+      <div class="tb-group">
+        <button class="reader-btn" type="button" data-action="prev" aria-label="上一页" title="上一页" disabled>
+          <Icon name="chevron-left" size={18} />
+        </button>
+        <div class="reader-page-indicator">
+          <input
+            class="reader-page-input"
+            data-role="page-input"
+            type="text"
+            inputmode="numeric"
+            value="1"
+            aria-label="当前页码"
+            autocomplete="off"
+          />
+          <span>/ <span data-role="page-count">–</span></span>
+        </div>
+        <button class="reader-btn" type="button" data-action="next" aria-label="下一页" title="下一页" disabled>
+          <Icon name="chevron-right" size={18} />
+        </button>
+      </div>
+      <div class="tb-sep hide-sm"></div>
+      <div class="tb-group hide-sm">
+        <button class="reader-btn" type="button" data-action="zoom-out" aria-label="缩小" title="缩小">
+          <Icon name="zoom-out" size={18} />
+        </button>
+        <span class="reader-zoom-label" data-role="zoom-label">100%</span>
+        <button class="reader-btn" type="button" data-action="zoom-in" aria-label="放大" title="放大">
+          <Icon name="zoom-in" size={18} />
+        </button>
+        <button class="reader-btn" type="button" data-action="fit-width" aria-label="适应宽度" title="适应宽度">
+          <Icon name="move-horizontal" size={18} />
+        </button>
+      </div>
+      <div class="reader-spacer"></div>
+      <div class="tb-group">
+        <a
+          class="reader-btn"
+          href={src}
+          download={downloadName}
+          aria-label="下载 PDF"
+          title="下载 PDF"
+        >
+          <Icon name="download" size={18} />
+        </a>
+        <button class="reader-btn" type="button" data-action="fullscreen" aria-label="全屏" title="全屏">
+          <span class="fullscreen-enter"><Icon name="maximize" size={18} /></span>
+          <span class="fullscreen-exit"><Icon name="minimize" size={18} /></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="reader-body">
+      <aside class="reader-thumbs" data-role="thumbs" aria-label="页面缩略图"></aside>
+      <div class="reader-scroll" data-role="scroll" tabindex="0" aria-label="PDF 页面区域">
+        <div class="reader-pages" data-role="pages"></div>
+      </div>
+
+      <div class="reader-overlay" data-role="loading">
+        <span class="reader-spinner" aria-hidden="true"></span>
+        <span>正在加载 PDF…</span>
+      </div>
+
+      <div class="reader-overlay reader-error" data-role="error" hidden>
+        <Icon name="file-pdf" size={36} />
+        <strong>PDF 暂时无法在线预览</strong>
+        <p data-role="error-message">可能是文件不存在、网络中断，或浏览器不支持该 PDF。</p>
+        <a class="btn btn-primary btn-sm" href={src} download={downloadName}>
+          <Icon name="download" size={15} />
+          下载 PDF
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initPdfReaders } from '../scripts/pdf-reader';
+  initPdfReaders();
+</script>

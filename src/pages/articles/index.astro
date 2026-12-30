@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { getAllPosts } from '../../lib/posts';
+
+const posts = await getAllPosts();
+const translationCount = posts.filter((p) => p.kind === 'translation').length;
+const noteCount = posts.filter((p) => p.kind === 'note').length;
+const materialCount = posts.filter((p) => p.kind === 'material').length;
+---
+
+<BaseLayout title="文章" description="文章">
+  <div class="container">
+    <header class="page-head">
+      <div class="page-head-main">
+        <h1 class="page-title">文章</h1>
+      </div>
+      <span class="page-stat"><strong>{posts.length}</strong><span>篇内容</span></span>
+    </header>
+
+    <div class="filter-bar" data-filter-bar role="group" aria-label="按类型筛选">
+      <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">
+        全部 <span class="filter-count">{posts.length}</span>
+      </button>
+      <button class="filter-btn" type="button" data-filter="translation" aria-pressed="false">
+        译文 <span class="filter-count">{translationCount}</span>
+      </button>
+      <button class="filter-btn" type="button" data-filter="note" aria-pressed="false">
+        笔记 <span class="filter-count">{noteCount}</span>
+      </button>
+      <button class="filter-btn" type="button" data-filter="material" aria-pressed="false">
+        资料 <span class="filter-count">{materialCount}</span>
+      </button>
+      <span class="filter-indicator" data-filter-indicator aria-hidden="true"></span>
+    </div>
+
+    {posts.length > 0 ? <PostList posts={posts} /> : <div class="empty-state">暂无内容</div>}
+  </div>
+</BaseLayout>

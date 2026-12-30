@@ -1,0 +1,74 @@
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
+import { glob } from 'astro/loaders';
+
+const notes = defineCollection({
+  loader: glob({ base: './src/content/notes', pattern: '**/*.md' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    summary: z.string().default(''),
+    tags: z.array(z.string()).default([]),
+    featured: z.boolean().default(false),
+    draft: z.boolean().default(false),
+  }),
+});
+
+const translations = defineCollection({
+  loader: glob({ base: './src/content/translations', pattern: '**/*.md' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    summary: z.string().default(''),
+    tags: z.array(z.string()).default([]),
+    featured: z.boolean().default(false),
+    draft: z.boolean().default(false),
+    /** PDF 文件路径，放在 public/pdfs/ 下，例如 /pdfs/translations/xxx.pdf */
+    pdf: z.string().regex(/^\/.*\.pdf$/i, 'pdf 必须是以 / 开头的 .pdf 路径'),
+    /** PDF 页数（仅用于列表展示，阅读器会读取真实页数） */
+    pdfPages: z.number().int().positive().optional(),
+    /** 原文信息 */
+    originalTitle: z.string(),
+    originalAuthor: z.string(),
+    sourceName: z.string().optional(),
+    sourceUrl: z.url(),
+    /** 授权与版权说明 */
+    license: z.string().default(''),
+    licenseUrl: z.url().optional(),
+    /** 译文语言，默认中文 */
+    language: z.string().default('中文'),
+    /** 另一语言版本的译文 slug（同一 collection 内），用于双语对照入口 */
+    pair: z.string().optional(),
+    /** 可选的 Word 文档下载路径 */
+    docx: z.string().optional(),
+  }),
+});
+
+const materials = defineCollection({
+  loader: glob({ base: './src/content/materials', pattern: '**/*.md' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    summary: z.string().default(''),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+    /** repost = 转载 / reference = 参考资料 / original = 原文资料 */
+    materialType: z.enum(['repost', 'reference', 'original']).default('reference'),
+    /** 来源站点 / 刊物 / 书名（可选） */
+    source: z.string().optional(),
+    /** 原作者（可选） */
+    author: z.string().optional(),
+    /** 外部原文链接（可选） */
+    externalUrl: z.url().optional(),
+    /** 授权 / 版权说明（可选） */
+    license: z.string().optional(),
+    /** 可选的本地 PDF 路径（放在 public/pdfs/materials/ 下） */
+    pdf: z.string().regex(/^\/.*\.pdf$/i, 'pdf 必须是以 / 开头的 .pdf 路径').optional(),
+    pdfPages: z.number().int().positive().optional(),
+  }),
+});
+
+export const collections = { notes, translations, materials };

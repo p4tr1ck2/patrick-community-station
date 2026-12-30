@@ -1,0 +1,133 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import Giscus from '../../components/Giscus.astro';
+import { SITE } from '../../config';
+import {
+  estimateReadingMinutes,
+  formatDateShort,
+  getAllPosts,
+  getNeighbors,
+  tagUrl,
+  type NoteEntry,
+} from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('notes', ({ data }) => import.meta.env.DEV || !data.draft);
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: NoteEntry;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const url = `/notes/${entry.id}/`;
+const posts = await getAllPosts();
+const { prev, next } = getNeighbors(posts, url);
+const minutes = estimateReadingMinutes(entry.body ?? '');
+const tags = entry.data.tags;
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.summary || SITE.description} type="article" publishedTime={entry.data.date}>
+  <div class="reading-progress" data-reading-progress aria-hidden="true"><span></span></div>
+
+  <article>
+    <div class="container">
+      <header class="article-head">
+        <nav class="crumbs" aria-label="面包屑">
+          <a href="/">首页</a>
+          <span class="sep">/</span>
+          <a href="/articles/">文章</a>
+          <span class="sep">/</span>
+          <span class="current">{entry.data.title}</span>
+        </nav>
+
+        <div class="article-head-grid">
+          <div class="article-head-main">
+            <h1 class="article-title">{entry.data.title}</h1>
+            {entry.data.summary && <p class="article-summary">{entry.data.summary}</p>}
+            {tags.length > 0 && (
+              <div class="article-tags">
+                {tags.map((tag) => (
+                  <a class="tag" href={tagUrl(tag)}>#{tag}</a>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <aside class="article-meta-block" aria-label="文章信息">
+            <div class="article-meta-row">
+              <span>Type</span>
+              <strong><span class="badge badge-note">笔记</span></strong>
+            </div>
+            <div class="article-meta-row">
+              <span>Published</span>
+              <strong><time datetime={entry.data.date.toISOString()}>{formatDateShort(entry.data.date)}</time></strong>
+            </div>
+            {entry.data.updated && (
+              <div class="article-meta-row">
+                <span>Updated</span>
+                <strong>{formatDateShort(entry.data.updated)}</strong>
+              </div>
+            )}
+            <div class="article-meta-row">
+              <span>Reading</span>
+              <strong>约 {minutes} 分钟读完</strong>
+            </div>
+          </aside>
+        </div>
+      </header>
+
+      <div class="article-layout">
+        <div class="prose">
+          <Content />
+        </div>
+
+        {
+          SITE.license && (
+            <footer class="article-footer">
+              <div class="license-note">
+                <Icon name="info" size={16} />
+                <span>{SITE.license}</span>
+              </div>
+            </footer>
+          )
+        }
+      </div>
+
+      {(prev || next) && (
+        <nav class="post-nav" aria-label="文章导航">
+          {prev ? (
+            <a class="post-nav-item" href={prev.url}>
+              <span class="post-nav-label"><Icon name="arrow-left" size={14} /> 较新一篇</span>
+              <span class="post-nav-title">{prev.title}</span>
+            </a>
+          ) : (
+            <a class="post-nav-item" href="/articles/">
+              <span class="post-nav-label"><Icon name="arrow-left" size={14} /> Index</span>
+              <span class="post-nav-title">返回全部文章</span>
+            </a>
+          )}
+          {next ? (
+            <a class="post-nav-item next" href={next.url}>
+              <span class="post-nav-label">较旧一篇 <Icon name="arrow-right" size={14} /></span>
+              <span class="post-nav-title">{next.title}</span>
+            </a>
+          ) : (
+            <a class="post-nav-item next" href="/articles/">
+              <span class="post-nav-label">全部文章 <Icon name="arrow-right" size={14} /></span>
+              <span class="post-nav-title">回到文章列表</span>
+            </a>
+          )}
+        </nav>
+      )}
+
+      <div class="article-layout">
+        <Giscus />
+      </div>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,214 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import PdfReader from '../../components/PdfReader.astro';
+import Giscus from '../../components/Giscus.astro';
+import { SITE } from '../../config';
+import {
+  formatDateShort,
+  getAllPosts,
+  getNeighbors,
+  materialTypeLabel,
+  tagUrl,
+  type MaterialEntry,
+} from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('materials', ({ data }) => import.meta.env.DEV || !data.draft);
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: MaterialEntry;
+}
+
+const { entry } = Astro.props;
+const data = entry.data;
+const hasBody = (entry.body ?? '').trim().length > 0;
+const { Content } = hasBody ? await render(entry) : { Content: null };
+const url = `/materials/${entry.id}/`;
+const posts = await getAllPosts();
+const { prev, next } = getNeighbors(posts, url);
+const tags = data.tags;
+const typeLabel = materialTypeLabel(data.materialType);
+const hasSourceInfo = data.source || data.author || data.externalUrl || data.license || data.materialType;
+const filename = data.pdf ? data.pdf.split('/').pop() ?? 'document.pdf' : undefined;
+const downloadName = `${data.title}.pdf`;
+---
+
+<BaseLayout title={data.title} description={data.summary || typeLabel} type="article" publishedTime={data.date}>
+  <div class="container translation-page">
+    <header class="article-head">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="/">首页</a>
+        <span class="sep">/</span>
+        <a href="/materials/">资料</a>
+        <span class="sep">/</span>
+        <span class="current">{data.title}</span>
+      </nav>
+
+      <div class="article-head-grid">
+        <div class="article-head-main">
+          <h1 class="article-title">{data.title}</h1>
+          {data.summary && <p class="article-summary">{data.summary}</p>}
+          {tags.length > 0 && (
+            <div class="article-tags">
+              {tags.map((tag) => (
+                <a class="tag" href={tagUrl(tag)}>#{tag}</a>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <aside class="article-meta-block" aria-label="资料信息">
+          <div class="article-meta-row">
+            <span>类型</span>
+            <strong><span class="badge badge-material">{typeLabel}</span></strong>
+          </div>
+          <div class="article-meta-row">
+            <span>日期</span>
+            <strong><time datetime={data.date.toISOString()}>{formatDateShort(data.date)}</time></strong>
+          </div>
+          {data.source && (
+            <div class="article-meta-row">
+              <span>来源</span>
+              <strong>{data.source}</strong>
+            </div>
+          )}
+          {data.author && (
+            <div class="article-meta-row">
+              <span>作者</span>
+              <strong>{data.author}</strong>
+            </div>
+          )}
+          {data.pdfPages && (
+            <div class="article-meta-row">
+              <span>页数</span>
+              <strong>{data.pdfPages} 页</strong>
+            </div>
+          )}
+        </aside>
+      </div>
+    </header>
+
+    {
+      hasSourceInfo && (
+        <div class="translation-top">
+          <div class="translation-panel expand-panel">
+            <div class="expand-body" style="padding-top: 18px;">
+              {hasBody && Content ? (
+                <div class="prose">
+                  <Content />
+                </div>
+              ) : (
+                <p style="margin:0;color:var(--muted);font-size:14px;">暂无内容</p>
+              )}
+            </div>
+          </div>
+          <aside class="source-card">
+            <dl class="source-list" style="padding-top: 14px;">
+              <div class="source-row">
+                <dt>类型</dt>
+                <dd>{typeLabel}</dd>
+              </div>
+              {data.source && (
+                <div class="source-row">
+                  <dt>来源</dt>
+                  <dd>{data.source}</dd>
+                </div>
+              )}
+              {data.author && (
+                <div class="source-row">
+                  <dt>作者</dt>
+                  <dd>{data.author}</dd>
+                </div>
+              )}
+              {data.externalUrl && (
+                <div class="source-row">
+                  <dt>原文链接</dt>
+                  <dd>
+                    <a href={data.externalUrl} target="_blank" rel="noopener noreferrer">
+                      {data.externalUrl} <Icon name="external-link" size={13} />
+                    </a>
+                  </dd>
+                </div>
+              )}
+              {data.license && (
+                <div class="source-row">
+                  <dt>版权</dt>
+                  <dd>{data.license}</dd>
+                </div>
+              )}
+            </dl>
+          </aside>
+        </div>
+      )
+    }
+
+    {
+      data.pdf && (
+        <>
+          <PdfReader src={data.pdf} title={data.title} storageKey={url} filename={filename} />
+          <div class="reader-actions">
+            <a class="btn btn-primary" href={data.pdf} download={downloadName}>
+              <Icon name="download" size={17} />
+              下载 PDF
+            </a>
+          </div>
+        </>
+      )
+    }
+
+    {
+      data.externalUrl && (
+        <div class="reader-actions">
+          <a class="btn btn-primary" href={data.externalUrl} target="_blank" rel="noopener noreferrer">
+            <Icon name="external-link" size={17} />
+            访问原文
+          </a>
+        </div>
+      )
+    }
+
+    {
+      (data.license || SITE.license) && (
+        <footer class="article-footer">
+          <div class="license-note">
+            <Icon name="info" size={16} />
+            <span>{data.license || SITE.license}</span>
+          </div>
+        </footer>
+      )
+    }
+
+    {(prev || next) && (
+      <nav class="post-nav" aria-label="内容导航">
+        {prev ? (
+          <a class="post-nav-item" href={prev.url}>
+            <span class="post-nav-label"><Icon name="arrow-left" size={14} /> 较新一篇</span>
+            <span class="post-nav-title">{prev.title}</span>
+          </a>
+        ) : (
+          <a class="post-nav-item" href="/materials/">
+            <span class="post-nav-label"><Icon name="arrow-left" size={14} /> 返回</span>
+            <span class="post-nav-title">全部资料</span>
+          </a>
+        )}
+        {next ? (
+          <a class="post-nav-item next" href={next.url}>
+            <span class="post-nav-label">较旧一篇 <Icon name="arrow-right" size={14} /></span>
+            <span class="post-nav-title">{next.title}</span>
+          </a>
+        ) : (
+          <a class="post-nav-item next" href="/materials/">
+            <span class="post-nav-label">全部资料 <Icon name="arrow-right" size={14} /></span>
+            <span class="post-nav-title">返回列表</span>
+          </a>
+        )}
+      </nav>
+    )}
+
+    <Giscus />
+  </div>
+</BaseLayout>

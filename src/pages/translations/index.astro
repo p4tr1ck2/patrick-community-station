@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TranslationCard from '../../components/TranslationCard.astro';
+import { getTranslations } from '../../lib/posts';
+
+const translations = await getTranslations();
+---
+
+<BaseLayout title="译文库" description="译文库">
+  <div class="container">
+    <header class="page-head">
+      <div class="page-head-main">
+        <h1 class="page-title">译文库</h1>
+      </div>
+      <span class="page-stat"><strong>{translations.length}</strong><span>篇译文</span></span>
+    </header>
+
+    {
+      translations.length > 0 ? (
+        <div class="translation-grid">
+          {translations.map((post, index) => (
+            <TranslationCard post={post} index={index} reveal />
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state">暂无译文</div>
+      )
+    }
+  </div>
+</BaseLayout>

@@ -1,0 +1,61 @@
+---
+import { SITE } from '../config';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <a class="footer-brand" href="/">
+          <span class="footer-mark" aria-hidden="true">{SITE.mark}</span>
+          <span class="footer-brand-text">
+            <strong>{SITE.name}</strong>
+            <small>{SITE.nameEn} · TRANSLATIONS</small>
+          </span>
+        </a>
+        {SITE.tagline && <p class="footer-tagline">{SITE.tagline}</p>}
+        {SITE.disclaimer && <p class="footer-disclaimer">{SITE.disclaimer}</p>}
+      </div>
+
+      <div class="footer-col">
+        <span class="footer-col-title">浏览</span>
+        <a href="/articles/">文章</a>
+        <a href="/translations/">译文库</a>
+        <a href="/archive/">归档</a>
+        <a href="/tags/">标签</a>
+      </div>
+
+      <div class="footer-col">
+        <span class="footer-col-title">关于</span>
+        <a href="/about/">关于本站</a>
+        <a href="/links/">友链</a>
+        <a href="/search/">搜索</a>
+        <a href="/rss.xml">RSS 订阅</a>
+      </div>
+
+      <div class="footer-col">
+        <span class="footer-col-title">联系</span>
+        {SITE.email && <a href={`mailto:${SITE.email}`}><Icon name="mail" size={14} /> {SITE.email}</a>}
+        {SITE.github && (
+          <a href={SITE.github} target="_blank" rel="noopener noreferrer"><Icon name="link" size={14} /> GitHub</a>
+        )}
+        <a href="/sitemap-index.xml">站点地图</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {year}{SITE.author && ` ${SITE.author}`}</span>
+      {SITE.license && <span class="footer-license">{SITE.license}</span>}
+      {
+        SITE.icp ? (
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">{SITE.icp}</a>
+        ) : (
+          <span>Static · Astro + 自托管 PDF.js</span>
+        )
+      }
+    </div>
+  </div>
+</footer>

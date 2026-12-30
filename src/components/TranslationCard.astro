@@ -1,0 +1,46 @@
+---
+import type { PostItem } from '../lib/posts';
+import { formatDateShort } from '../lib/posts';
+import Icon from './Icon.astro';
+import PdfCover from './PdfCover.astro';
+
+interface Props {
+  post: PostItem;
+  index?: number;
+  reveal?: boolean;
+}
+
+const { post, index, reveal = true } = Astro.props;
+const delay = typeof index === 'number' ? Math.min(index, 5) * 70 : 0;
+---
+
+<a
+  class="translation-card"
+  href={post.url}
+  data-kind-item="translation"
+  data-reveal={reveal ? '' : undefined}
+  style={reveal ? `--reveal-delay: ${delay}ms` : undefined}
+>
+  <div class="tc-cover">
+    {post.pdf && (
+      <PdfCover
+        src={post.pdf}
+        alt={`${post.title} PDF 首页预览`}
+        style={reveal ? `view-transition-name: vt-cover-${post.id}` : undefined}
+      />
+    )}
+    <span class="tc-pages">PDF{post.pdfPages ? ` · ${post.pdfPages} 页` : ''}</span>
+  </div>
+  <div class="tc-body">
+    <h2 class="tc-title" style={reveal ? `view-transition-name: vt-title-${post.id}` : undefined}>{post.title}</h2>
+    {post.originalTitle && <p class="tc-orig">{post.originalTitle}</p>}
+    {post.summary && <p class="tc-summary">{post.summary}</p>}
+    <div class="tc-foot">
+      <time datetime={post.date.toISOString()}>{formatDateShort(post.date)}</time>
+      <span class="tc-read">
+        阅读译文
+        <Icon name="arrow-right" size={15} />
+      </span>
+    </div>
+  </div>
+</a>

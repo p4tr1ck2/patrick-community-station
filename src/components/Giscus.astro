@@ -1,0 +1,68 @@
+---
+import { SITE } from '../config';
+
+const { repo, repoId, category, categoryId } = SITE.giscus;
+const enabled = Boolean(repo && repoId && categoryId);
+---
+
+{
+  enabled && (
+    <section
+      class="comments"
+      aria-label="评论"
+      data-giscus
+      data-repo={repo}
+      data-repo-id={repoId}
+      data-category={category}
+      data-category-id={categoryId}
+    >
+      <h2 class="comments-title">评论</h2>
+      <div class="giscus" />
+    </section>
+    <script is:inline>
+      (function () {
+        var root = document.querySelector('[data-giscus]');
+        if (!root) return;
+        var container = root.querySelector('.giscus');
+        if (!container) return;
+        var script = document.createElement('script');
+        script.src = 'https://giscus.app/client.js';
+        script.async = true;
+        script.crossOrigin = 'anonymous';
+        var attrs = {
+          'data-repo': root.getAttribute('data-repo'),
+          'data-repo-id': root.getAttribute('data-repo-id'),
+          'data-category': root.getAttribute('data-category'),
+          'data-category-id': root.getAttribute('data-category-id'),
+          'data-mapping': 'pathname',
+          'data-strict': '0',
+          'data-reactions-enabled': '1',
+          'data-emit-metadata': '0',
+          'data-input-position': 'bottom',
+          'data-theme': 'preferred_color_scheme',
+          'data-lang': 'zh-CN',
+          'data-loading': 'lazy',
+        };
+        Object.keys(attrs).forEach(function (key) {
+          if (attrs[key]) script.setAttribute(key, attrs[key]);
+        });
+        container.appendChild(script);
+
+        function themeName() {
+          return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        }
+        function sendTheme() {
+          var frame = document.querySelector('iframe.giscus-frame');
+          if (frame && frame.contentWindow) {
+            frame.contentWindow.postMessage({ giscus: { setConfig: { theme: themeName() } } }, 'https://giscus.app');
+          }
+        }
+        window.addEventListener('message', function (event) {
+          if (event.origin === 'https://giscus.app' && event.data && event.data.giscus) sendTheme();
+        });
+        window.addEventListener('site:themechange', sendTheme);
+        window.addEventListener('load', sendTheme);
+      })();
+    </script>
+  )
+}

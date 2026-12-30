@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout title="404" description="页面不存在" noindex>
+  <div class="container-narrow">
+    <div class="not-found">
+      <div class="not-found-code" aria-hidden="true">404<span>.</span></div>
+      <h1>页面不存在</h1>
+      <div class="not-found-actions">
+        <a class="btn btn-primary" href="/"><Icon name="home" size={17} /> 首页</a>
+        <a class="btn btn-outline" href="/search/"><Icon name="search" size={17} /> 搜索</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

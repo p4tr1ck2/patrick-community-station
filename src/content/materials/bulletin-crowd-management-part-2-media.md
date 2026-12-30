@@ -1,8 +1,8 @@
 ---
-title: "训练公报：人群管理与干预控制（下）——媒体事务"
+title: "训练简报：人群管理与干预控制（下）——媒体事务"
 date: 2025-05-01
 summary: "人群管理行动中的媒体联络与处置要点。"
-tags: ["训练与教育", "FTSU", "训练公报"]
+tags: ["训练与教育", "FTSU", "训练简报"]
 draft: false
 materialType: original
 source: "LAPD"

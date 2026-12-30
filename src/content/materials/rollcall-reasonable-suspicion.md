@@ -1,8 +1,8 @@
 ---
-title: "点名训练：合理怀疑"
+title: "班前点名培训：合理怀疑"
 date: 2024-01-01
 summary: "合理怀疑的判定标准与拦截、搜查的适用条件。"
-tags: ["训练与教育", "FTSU", "点名训练"]
+tags: ["训练与教育", "FTSU", "班前点名培训"]
 draft: false
 materialType: original
 source: "LAPD"

@@ -1,8 +1,8 @@
 ---
-title: "点名训练：劳拉法案（Laura's Law）"
+title: "班前点名培训：劳拉法案（Laura's Law）"
 date: 2024-01-01
 summary: "加州辅助门诊治疗法案（Laura's Law）相关执法处置要点。"
-tags: ["训练与教育", "FTSU", "点名训练"]
+tags: ["训练与教育", "FTSU", "班前点名培训"]
 draft: false
 materialType: original
 source: "LAPD"

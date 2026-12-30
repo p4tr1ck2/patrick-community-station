@@ -1,8 +1,8 @@
 ---
-title: "点名训练：合意接触"
+title: "班前点名培训：合意接触"
 date: 2024-01-01
 summary: "合意接触的适用情形、法律边界与执法要点。"
-tags: ["训练与教育", "FTSU", "点名训练"]
+tags: ["训练与教育", "FTSU", "班前点名培训"]
 draft: false
 materialType: original
 source: "LAPD"

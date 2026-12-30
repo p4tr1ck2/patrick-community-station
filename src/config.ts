@@ -6,9 +6,9 @@ export const SITE = {
   mark: 'P',
   /** 浏览器标题后缀与 SEO 用全名 */
   title: 'Patrick Community Station',
-  description: '',
+  description: 'Patrick Community Station',
   /** 部署后改成你的正式域名（不带结尾斜杠），用于 canonical / sitemap / RSS */
-  url: 'https://example.com',
+  url: 'https://patrick-community-station.pages.dev',
   /** 作者 / 笔名 */
   author: '张晓',
   /** 账号 ID（仅在需要时使用） */

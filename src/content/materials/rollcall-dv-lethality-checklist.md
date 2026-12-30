@@ -1,8 +1,8 @@
 ---
-title: "点名训练：家暴致死风险评估清单教案"
+title: "班前点名培训：家暴致死风险评估清单教案"
 date: 2024-01-01
 summary: "家庭暴力致死风险评估清单的教学方案。"
-tags: ["训练与教育", "FTSU", "点名训练"]
+tags: ["训练与教育", "FTSU", "班前点名培训"]
 draft: false
 materialType: original
 source: "LAPD"

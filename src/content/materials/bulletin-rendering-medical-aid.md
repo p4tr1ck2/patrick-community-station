@@ -1,8 +1,8 @@
 ---
-title: "训练公报：提供医疗救助"
+title: "训练简报：提供医疗救助"
 date: 2020-10-01
 summary: "现场医疗救助的职责、顺序与操作要点。"
-tags: ["训练与教育", "FTSU", "训练公报"]
+tags: ["训练与教育", "FTSU", "训练简报"]
 draft: false
 materialType: original
 source: "LAPD"

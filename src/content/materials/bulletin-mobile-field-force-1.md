@@ -1,8 +1,8 @@
 ---
-title: "训练公报：机动防暴队概念（上）"
+title: "训练简报：机动防暴队概念（上）"
 date: 2020-10-01
 summary: "机动防暴队的编成、指挥与控制概念。"
-tags: ["训练与教育", "FTSU", "训练公报"]
+tags: ["训练与教育", "FTSU", "训练简报"]
 draft: false
 materialType: original
 source: "LAPD"

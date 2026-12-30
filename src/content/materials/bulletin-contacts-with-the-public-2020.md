@@ -1,8 +1,8 @@
 ---
-title: "训练公报：与公众接触（2020）"
+title: "训练简报：与公众接触（2020）"
 date: 2020-04-01
 summary: "与公众接触的基本规范与沟通要点。"
-tags: ["训练与教育", "FTSU", "训练公报"]
+tags: ["训练与教育", "FTSU", "训练简报"]
 draft: false
 materialType: original
 source: "LAPD"

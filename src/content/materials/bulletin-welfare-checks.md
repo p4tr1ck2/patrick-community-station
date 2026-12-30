@@ -1,8 +1,8 @@
 ---
-title: "训练公报：福利检查"
+title: "训练简报：福利检查"
 date: 2026-09-30
 summary: "福利检查的适用情形、进入权限与处置流程。"
-tags: ["训练与教育", "FTSU", "训练公报"]
+tags: ["训练与教育", "FTSU", "训练简报"]
 draft: false
 materialType: original
 source: "LAPD"

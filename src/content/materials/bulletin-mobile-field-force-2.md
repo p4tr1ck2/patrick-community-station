@@ -1,8 +1,8 @@
 ---
-title: "训练公报：机动防暴队概念（下）"
+title: "训练简报：机动防暴队概念（下）"
 date: 2020-10-01
 summary: "机动防暴队的战术运用与队形协同。"
-tags: ["训练与教育", "FTSU", "训练公报"]
+tags: ["训练与教育", "FTSU", "训练简报"]
 draft: false
 materialType: original
 source: "LAPD"

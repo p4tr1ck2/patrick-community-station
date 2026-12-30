@@ -1,8 +1,8 @@
 ---
-title: "点名训练：路口清空与安全通过"
+title: "班前点名培训：路口清空与安全通过"
 date: 2024-01-01
 summary: "路口清空与安全通过的战术要点。"
-tags: ["训练与教育", "FTSU", "点名训练"]
+tags: ["训练与教育", "FTSU", "班前点名培训"]
 draft: false
 materialType: original
 source: "LAPD"

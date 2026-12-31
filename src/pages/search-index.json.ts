@@ -15,7 +15,7 @@ export const GET: APIRoute = async () => {
       post.kind === 'translation'
         ? `${post.originalAuthor ?? ''} ${post.originalTitle ?? ''} ${post.language ?? ''}`.trim()
         : post.kind === 'material'
-          ? `${post.originalAuthor ?? ''} ${post.source ?? ''} ${post.externalUrl ?? ''}`.trim()
+          ? `${post.originalAuthor ?? ''} ${post.source ?? ''} ${post.externalUrl ?? ''} ${post.category ?? ''} ${post.subcategory ?? ''}`.trim()
           : '',
   }));
 

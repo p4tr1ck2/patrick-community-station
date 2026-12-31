@@ -4,6 +4,9 @@ date: 2026-03-31
 summary: "第 1 卷：2026-01-01 至 2026-03-31 更新。"
 tags: ["部门手册", "2026 Q1", "季度更新"]
 draft: false
+section: "department-manual"
+category: "2026 Q1"
+subcategory: "季度更新"
 materialType: original
 source: "LAPD"
 license: "LAPD 公开资料，版权归洛杉矶警察局所有"

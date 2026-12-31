@@ -4,6 +4,9 @@ date: 2025-04-01
 summary: "车辆拦停时的 L 型队形、站位与协同。"
 tags: ["训练与教育", "FTSU", "训练简报"]
 draft: false
+section: "training-education"
+category: "FTSU"
+subcategory: "训练简报"
 materialType: original
 source: "LAPD"
 license: "LAPD 公开资料，版权归洛杉矶警察局所有"

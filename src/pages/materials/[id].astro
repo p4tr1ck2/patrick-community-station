@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import PdfReader from '../../components/PdfReader.astro';
 import Giscus from '../../components/Giscus.astro';
+import { getSection, sectionUrl } from '../../data/library';
 import { SITE } from '../../config';
 import {
   formatDateShort,
@@ -32,7 +33,8 @@ const posts = await getAllPosts();
 const { prev, next } = getNeighbors(posts, url);
 const tags = data.tags;
 const typeLabel = materialTypeLabel(data.materialType);
-const hasSourceInfo = data.source || data.author || data.externalUrl || data.license || data.materialType;
+const section = getSection(data.section);
+const hasSourceInfo = data.source || data.author || data.externalUrl || data.license || data.materialType || data.category;
 const filename = data.pdf ? data.pdf.split('/').pop() ?? 'document.pdf' : undefined;
 const downloadName = `${data.title}.pdf`;
 ---
@@ -43,7 +45,9 @@ const downloadName = `${data.title}.pdf`;
       <nav class="crumbs" aria-label="面包屑">
         <a href="/">首页</a>
         <span class="sep">/</span>
-        <a href="/materials/">资料</a>
+        <a href="/materials/">资料库</a>
+        <span class="sep">/</span>
+        <a href={sectionUrl(section.slug)}>{section.name}</a>
         <span class="sep">/</span>
         <span class="current">{data.title}</span>
       </nav>
@@ -70,6 +74,22 @@ const downloadName = `${data.title}.pdf`;
             <span>日期</span>
             <strong><time datetime={data.date.toISOString()}>{formatDateShort(data.date)}</time></strong>
           </div>
+          <div class="article-meta-row">
+            <span>分区</span>
+            <strong><a href={sectionUrl(section.slug)}>{section.name}</a></strong>
+          </div>
+          {data.category && (
+            <div class="article-meta-row">
+              <span>分类</span>
+              <strong>{data.category}</strong>
+            </div>
+          )}
+          {data.subcategory && (
+            <div class="article-meta-row">
+              <span>子类</span>
+              <strong>{data.subcategory}</strong>
+            </div>
+          )}
           {data.source && (
             <div class="article-meta-row">
               <span>来源</span>
@@ -111,6 +131,14 @@ const downloadName = `${data.title}.pdf`;
               <div class="source-row">
                 <dt>类型</dt>
                 <dd>{typeLabel}</dd>
+              </div>
+              <div class="source-row">
+                <dt>分区</dt>
+                <dd>
+                  <a href={sectionUrl(section.slug)}>{section.name}</a>
+                  {data.category && <> / {data.category}</>}
+                  {data.subcategory && <> / {data.subcategory}</>}
+                </dd>
               </div>
               {data.source && (
                 <div class="source-row">

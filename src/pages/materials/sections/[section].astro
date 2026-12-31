@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Icon from '../../../components/Icon.astro';
+import { getMaterials, type PostItem } from '../../../lib/posts';
+import { LIBRARY_SECTIONS } from '../../../data/library';
+
+export async function getStaticPaths() {
+  const materials = await getMaterials();
+  return LIBRARY_SECTIONS.map((section) => ({
+    params: { section: section.slug },
+    props: {
+      section,
+      items: materials.filter((m) => (m.section ?? 'references') === section.slug),
+    },
+  }));
+}
+
+interface Props {
+  section: (typeof LIBRARY_SECTIONS)[number];
+  items: PostItem[];
+}
+
+const { section, items } = Astro.props;
+
+const SUB_ORDER: Record<string, string[]> = {
+  'department-manual': ['分卷全文', '季度更新', '索引与准则'],
+  'training-education': ['班前点名培训', '战术概念', '战术指令', '训练简报', '手册指南'],
+};
+
+const catMap = new Map<string, Map<string, PostItem[]>>();
+for (const item of items) {
+  const cat = item.category || '未分类';
+  const sub = item.subcategory || '未分类';
+  if (!catMap.has(cat)) catMap.set(cat, new Map());
+  const subMap = catMap.get(cat)!;
+  if (!subMap.has(sub)) subMap.set(sub, []);
+  subMap.get(sub)!.push(item);
+}
+
+const order = SUB_ORDER[section.slug] ?? [];
+const categories = [...catMap.entries()]
+  .map(([name, subMap]) => {
+    const groups = [...subMap.entries()]
+      .map(([subName, list]) => ({
+        name: subName,
+        items: list.sort((a, b) => a.title.localeCompare(b.title, 'zh-Hans-CN', { numeric: true })),
+      }))
+      .sort((a, b) => {
+        const ia = order.indexOf(a.name);
+        const ib = order.indexOf(b.name);
+        if (ia !== -1 || ib !== -1) return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+        return a.name.localeCompare(b.name, 'zh-Hans-CN');
+      });
+    return { name, count: [...subMap.values()].reduce((sum, l) => sum + l.length, 0), groups };
+  })
+  .sort((a, b) => b.name.localeCompare(a.name, 'zh-Hans-CN'));
+---
+
+<BaseLayout title={`${section.name} · 资料库`} description={`${section.name}资料`}>
+  <div class="container">
+    <header class="page-head">
+      <div class="page-head-main">
+        <nav class="crumbs" aria-label="面包屑">
+          <a href="/">首页</a>
+          <span class="sep">/</span>
+          <a href="/materials/">资料库</a>
+          <span class="sep">/</span>
+          <span class="current">{section.name}</span>
+        </nav>
+        <h1 class="page-title">{section.name}</h1>
+      </div>
+      <span class="page-stat"><strong>{items.length}</strong><span>份 · {categories.length} 个分类</span></span>
+    </header>
+
+    {
+      categories.length > 0 ? (
+        <>
+          {categories.length > 1 && (
+            <nav class="library-toc" aria-label="分类目录">
+              {categories.map((cat, index) => (
+                <a href={`#cat-${index + 1}`}>
+                  {cat.name}
+                  <span>{cat.count}</span>
+                </a>
+              ))}
+            </nav>
+          )}
+
+          {categories.map((cat, catIndex) => (
+            <section class="library-cat" id={`cat-${catIndex + 1}`}>
+              <div class="library-cat-head">
+                <span class="library-cat-index">{String(catIndex + 1).padStart(2, '0')}</span>
+                <h2>{cat.name}</h2>
+                <span class="library-cat-count">{cat.count} 份</span>
+              </div>
+
+              {cat.groups.map((group) => (
+                <div class="library-group">
+                  <h3 class="library-group-title">
+                    <span>{group.name}</span>
+                    <span class="library-group-count">{group.items.length}</span>
+                  </h3>
+                  <div class="library-items">
+                    {group.items.map((item) => (
+                      <a class="library-item" href={item.url}>
+                        <span class="library-item-main">
+                          <span class="library-item-title">{item.title}</span>
+                          {item.summary && <span class="library-item-summary">{item.summary}</span>}
+                        </span>
+                        <span class="library-item-meta">
+                          {item.pdf ? 'PDF' : item.externalUrl ? '链接' : '资料'}
+                          <Icon name="arrow-right" size={15} />
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </section>
+          ))}
+        </>
+      ) : (
+        <div class="empty-state">暂无资料</div>
+      )
+    }
+
+    <div class="library-back">
+      <a class="link-more" href="/materials/">
+        <Icon name="arrow-left" size={15} />
+        返回资料库
+      </a>
+    </div>
+  </div>
+</BaseLayout>

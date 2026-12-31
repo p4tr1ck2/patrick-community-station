@@ -4,6 +4,9 @@ date: 2026-06-30
 summary: "第 0 卷：警察委员会权力与部门基本规定。"
 tags: ["部门手册", "2026 Q2"]
 draft: false
+section: "department-manual"
+category: "2026 Q2"
+subcategory: "分卷全文"
 materialType: original
 source: "LAPD"
 license: "LAPD 公开资料，版权归洛杉矶警察局所有"

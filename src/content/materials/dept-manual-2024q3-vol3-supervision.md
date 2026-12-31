@@ -4,6 +4,9 @@ date: 2024-09-30
 summary: "第 3 卷：管理规则与监督程序。"
 tags: ["部门手册", "2024 Q3"]
 draft: false
+section: "department-manual"
+category: "2024 Q3"
+subcategory: "分卷全文"
 materialType: original
 source: "LAPD"
 license: "LAPD 公开资料，版权归洛杉矶警察局所有"

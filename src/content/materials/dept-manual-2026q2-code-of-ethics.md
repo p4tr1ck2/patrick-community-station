@@ -4,6 +4,9 @@ date: 2026-06-30
 summary: "执法人员道德准则（2026 Q2 版）。"
 tags: ["部门手册", "2026 Q2"]
 draft: false
+section: "department-manual"
+category: "2026 Q2"
+subcategory: "索引与准则"
 materialType: original
 source: "LAPD"
 license: "LAPD 公开资料，版权归洛杉矶警察局所有"

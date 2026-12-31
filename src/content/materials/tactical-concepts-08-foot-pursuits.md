@@ -4,6 +4,9 @@ date: 2024-06-01
 summary: "徒步追捕的风险评估与处置原则。"
 tags: ["训练与教育", "FTSU", "战术概念"]
 draft: false
+section: "training-education"
+category: "FTSU"
+subcategory: "战术概念"
 materialType: original
 source: "LAPD"
 license: "LAPD 公开资料，版权归洛杉矶警察局所有"

@@ -4,6 +4,9 @@ date: 2024-09-30
 summary: "2024 Q3 版部门手册索引。"
 tags: ["部门手册", "2024 Q3"]
 draft: false
+section: "department-manual"
+category: "2024 Q3"
+subcategory: "索引与准则"
 materialType: original
 source: "LAPD"
 license: "LAPD 公开资料，版权归洛杉矶警察局所有"

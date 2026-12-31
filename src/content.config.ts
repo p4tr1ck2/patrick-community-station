@@ -57,6 +57,12 @@ const materials = defineCollection({
     draft: z.boolean().default(false),
     /** repost = 转载 / reference = 参考资料 / original = 原文资料 */
     materialType: z.enum(['repost', 'reference', 'original']).default('reference'),
+    /** 资料库分区：department-manual = 部门手册 / training-education = 训练与教育 / references = 参考资料 */
+    section: z.enum(['department-manual', 'training-education', 'references']).optional(),
+    /** 二级分类：例如 2024 Q3、FTSU */
+    category: z.string().optional(),
+    /** 三级分类：例如 分卷全文、季度更新、索引与准则、战术概念 */
+    subcategory: z.string().optional(),
     /** 来源站点 / 刊物 / 书名（可选） */
     source: z.string().optional(),
     /** 原作者（可选） */

@@ -1,20 +1,71 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PostList from '../../components/PostList.astro';
+import Icon from '../../components/Icon.astro';
 import { getMaterials } from '../../lib/posts';
+import { LIBRARY_SECTIONS, sectionUrl } from '../../data/library';
 
 const materials = await getMaterials();
+
+const sections = LIBRARY_SECTIONS.map((section) => {
+  const items = materials.filter((m) => (m.section ?? 'references') === section.slug);
+  const catMap = new Map<string, number>();
+  for (const item of items) {
+    const name = item.category || '未分类';
+    catMap.set(name, (catMap.get(name) ?? 0) + 1);
+  }
+  const categories = [...catMap.entries()]
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.name.localeCompare(a.name, 'zh-Hans-CN'));
+  return { ...section, count: items.length, categories };
+});
+
+const nonEmptySections = sections.filter((s) => s.count > 0).length;
 ---
 
-<BaseLayout title="资料" description="资料">
+<BaseLayout title="资料库" description="资料库">
   <div class="container">
     <header class="page-head">
       <div class="page-head-main">
-        <h1 class="page-title">资料</h1>
+        <h1 class="page-title">资料库</h1>
       </div>
-      <span class="page-stat"><strong>{materials.length}</strong><span>条资料</span></span>
+      <span class="page-stat"><strong>{materials.length}</strong><span>份资料 · {nonEmptySections} 个分区</span></span>
     </header>
 
-    {materials.length > 0 ? <PostList posts={materials} /> : <div class="empty-state">暂无资料</div>}
+    {
+      materials.length > 0 ? (
+        <div class="library-sections">
+          {sections.map((section, index) => (
+            <a class:list={['library-section-card', { 'is-empty': section.count === 0 }]} href={sectionUrl(section.slug)}>
+              <div class="library-section-top">
+                <span class="library-section-index">{String(index + 1).padStart(2, '0')}</span>
+                <span class="library-section-count">{section.count} 份</span>
+              </div>
+              <div class="library-section-main">
+                <h2>{section.name}</h2>
+                <p class="library-section-en">{section.en}</p>
+              </div>
+              <div class="library-cat-list">
+                {section.categories.length > 0 ? (
+                  section.categories.map((cat) => (
+                    <span class="library-cat-chip">
+                      {cat.name}
+                      <b>{cat.count}</b>
+                    </span>
+                  ))
+                ) : (
+                  <span class="library-cat-empty">暂无资料</span>
+                )}
+              </div>
+              <span class="library-section-go">
+                进入分区
+                <Icon name="arrow-right" size={15} />
+              </span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state">暂无资料</div>
+      )
+    }
   </div>
 </BaseLayout>

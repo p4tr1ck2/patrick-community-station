@@ -28,6 +28,9 @@ export interface PostItem {
   materialType?: 'repost' | 'reference' | 'original';
   source?: string;
   externalUrl?: string;
+  section?: string;
+  category?: string;
+  subcategory?: string;
 }
 
 const isPublished = (data: { draft?: boolean }) => import.meta.env.DEV || !data.draft;
@@ -86,6 +89,9 @@ function toMaterial(entry: MaterialEntry): PostItem {
     materialType: entry.data.materialType,
     source: entry.data.source,
     externalUrl: entry.data.externalUrl,
+    section: entry.data.section ?? 'references',
+    category: entry.data.category,
+    subcategory: entry.data.subcategory,
   };
 }
 

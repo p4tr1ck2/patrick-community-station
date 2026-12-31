@@ -41,6 +41,9 @@ try {
   const title = await askRequired('标题');
   const date = await ask('日期 YYYY-MM-DD', todayStr);
   const type = await ask('类型（repost=转载 / reference=资料 / original=原文）', 'reference');
+  const section = await ask('分区（department-manual=部门手册 / training-education=训练与教育 / references=参考资料）', 'references');
+  const category = await ask('二级分类（例如 2024 Q3、FTSU，可留空）');
+  const subcategory = await ask('三级分类（例如 分卷全文、季度更新、战术概念，可留空）');
   const summary = await ask('摘要（可留空）');
   const tagsRaw = await ask('标签（逗号分隔，可留空）');
   const tags = tagsRaw.split(/[,，]/).map((t) => t.trim()).filter(Boolean);
@@ -53,6 +56,10 @@ try {
 
   if (!['repost', 'reference', 'original'].includes(type)) {
     console.error('类型只能是 repost / reference / original');
+    process.exit(1);
+  }
+  if (!['department-manual', 'training-education', 'references'].includes(section)) {
+    console.error('分区只能是 department-manual / training-education / references');
     process.exit(1);
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
@@ -75,6 +82,9 @@ try {
     `summary: ${q(summary)}`,
     `tags: [${tags.map(q).join(', ')}]`,
     'draft: false',
+    `section: ${section}`,
+    ...(category ? [`category: ${q(category)}`] : []),
+    ...(subcategory ? [`subcategory: ${q(subcategory)}`] : []),
     `materialType: ${type}`,
     ...(source ? [`source: ${q(source)}`] : []),
     ...(author ? [`author: ${q(author)}`] : []),

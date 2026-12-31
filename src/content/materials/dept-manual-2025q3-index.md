@@ -1,0 +1,12 @@
+---
+title: "LAPD 部门手册 2025 Q3 · 索引"
+date: 2025-09-30
+summary: "2025 Q3 版部门手册索引。"
+tags: ["部门手册", "2025 Q3"]
+draft: false
+materialType: original
+source: "LAPD"
+license: "LAPD 公开资料，版权归洛杉矶警察局所有"
+pdf: "/pdfs/materials/dept-manual-2025q3-index.pdf"
+---
+

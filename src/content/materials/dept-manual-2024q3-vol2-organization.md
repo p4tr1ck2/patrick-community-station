@@ -1,0 +1,12 @@
+---
+title: "LAPD 部门手册 2024 Q3 · 第 2 卷 组织与职能"
+date: 2024-09-30
+summary: "第 2 卷：LAPD 组织架构与职能分工。"
+tags: ["部门手册", "2024 Q3"]
+draft: false
+materialType: original
+source: "LAPD"
+license: "LAPD 公开资料，版权归洛杉矶警察局所有"
+pdf: "/pdfs/materials/dept-manual-2024q3-vol2-organization.pdf"
+---
+

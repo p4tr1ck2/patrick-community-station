@@ -1,0 +1,12 @@
+---
+title: "LAPD 部门手册 2026 Q2 · 第 1 卷 政策"
+date: 2026-06-30
+summary: "第 1 卷：部门政策原则与价值准则。"
+tags: ["部门手册", "2026 Q2"]
+draft: false
+materialType: original
+source: "LAPD"
+license: "LAPD 公开资料，版权归洛杉矶警察局所有"
+pdf: "/pdfs/materials/dept-manual-2026q2-vol1-policy.pdf"
+---
+

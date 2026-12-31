@@ -1,0 +1,12 @@
+---
+title: "LAPD 部门手册 2026 Q2 · 前言"
+date: 2026-06-30
+summary: "部门愿景、使命与核心价值观（2026 Q2 版）。"
+tags: ["部门手册", "2026 Q2"]
+draft: false
+materialType: original
+source: "LAPD"
+license: "LAPD 公开资料，版权归洛杉矶警察局所有"
+pdf: "/pdfs/materials/dept-manual-2026q2-preamble.pdf"
+---
+

@@ -1,0 +1,12 @@
+---
+title: "LAPD 部门手册 2026 Q1 · 索引"
+date: 2026-03-31
+summary: "2026 Q1 版部门手册索引。"
+tags: ["部门手册", "2026 Q1"]
+draft: false
+materialType: original
+source: "LAPD"
+license: "LAPD 公开资料，版权归洛杉矶警察局所有"
+pdf: "/pdfs/materials/dept-manual-2026q1-index.pdf"
+---
+

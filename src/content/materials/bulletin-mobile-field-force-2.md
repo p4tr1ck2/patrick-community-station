@@ -1,7 +1,7 @@
 ---
-title: "训练简报：机动防暴队概念（下）"
+title: "训练简报：机动实地部队概念（下）"
 date: 2020-10-01
-summary: "机动防暴队的战术运用与队形协同。"
+summary: "机动实地部队的战术运用与队形协同。"
 tags: ["训练与教育", "FTSU", "训练简报"]
 draft: false
 section: "training-education"

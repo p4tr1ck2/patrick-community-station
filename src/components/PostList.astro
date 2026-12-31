@@ -48,13 +48,6 @@ const { posts, reveal = false } = Astro.props;
         <div class="post-main">
           <h3 class="post-title">{post.title}</h3>
           {post.summary && <p class="post-summary">{post.summary}</p>}
-          {post.tags.length > 0 && (
-            <div class="post-tags">
-              {post.tags.map((tag) => (
-                <span class="post-tag">{tag}</span>
-              ))}
-            </div>
-          )}
         </div>
 
         <span class="post-arrow" aria-hidden="true">

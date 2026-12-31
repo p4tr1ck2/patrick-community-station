@@ -6,7 +6,7 @@ import { LIBRARY_SECTIONS } from '../../../data/library';
 
 export async function getStaticPaths() {
   const materials = await getMaterials();
-  return LIBRARY_SECTIONS.map((section) => ({
+  return LIBRARY_SECTIONS.filter((section) => materials.some((m) => (m.section ?? 'references') === section.slug)).map((section) => ({
     params: { section: section.slug },
     props: {
       section,
@@ -56,7 +56,7 @@ const categories = [...catMap.entries()]
   .sort((a, b) => b.name.localeCompare(a.name, 'zh-Hans-CN'));
 ---
 
-<BaseLayout title={`${section.name} · 资料库`} description={`${section.name}资料`}>
+<BaseLayout title={`${section.name} · 资料库`} description={section.name}>
   <div class="container">
     <header class="page-head">
       <div class="page-head-main">
@@ -69,7 +69,7 @@ const categories = [...catMap.entries()]
         </nav>
         <h1 class="page-title">{section.name}</h1>
       </div>
-      <span class="page-stat"><strong>{items.length}</strong><span>份 · {categories.length} 个分类</span></span>
+      <span class="page-stat"><strong>{items.length}</strong><span>份资料</span></span>
     </header>
 
     {
@@ -89,7 +89,6 @@ const categories = [...catMap.entries()]
           {categories.map((cat, catIndex) => (
             <section class="library-cat" id={`cat-${catIndex + 1}`}>
               <div class="library-cat-head">
-                <span class="library-cat-index">{String(catIndex + 1).padStart(2, '0')}</span>
                 <h2>{cat.name}</h2>
                 <span class="library-cat-count">{cat.count} 份</span>
               </div>
@@ -103,13 +102,9 @@ const categories = [...catMap.entries()]
                   <div class="library-items">
                     {group.items.map((item) => (
                       <a class="library-item" href={item.url}>
-                        <span class="library-item-main">
-                          <span class="library-item-title">{item.title}</span>
-                          {item.summary && <span class="library-item-summary">{item.summary}</span>}
-                        </span>
-                        <span class="library-item-meta">
-                          {item.pdf ? 'PDF' : item.externalUrl ? '链接' : '资料'}
-                          <Icon name="arrow-right" size={15} />
+                        <span class="library-item-title">{item.title}</span>
+                        <span class="library-item-meta" aria-hidden="true">
+                          <Icon name="arrow-right" size={16} />
                         </span>
                       </a>
                     ))}

@@ -5,13 +5,10 @@ import Icon from '../../components/Icon.astro';
 import PdfReader from '../../components/PdfReader.astro';
 import Giscus from '../../components/Giscus.astro';
 import { getSection, sectionUrl } from '../../data/library';
-import { SITE } from '../../config';
 import {
   formatDateShort,
   getAllPosts,
   getNeighbors,
-  materialTypeLabel,
-  tagUrl,
   type MaterialEntry,
 } from '../../lib/posts';
 
@@ -27,19 +24,15 @@ interface Props {
 const { entry } = Astro.props;
 const data = entry.data;
 const hasBody = (entry.body ?? '').trim().length > 0;
-const { Content } = hasBody ? await render(entry) : { Content: null };
+const { Content } = await render(entry);
 const url = `/materials/${entry.id}/`;
 const posts = await getAllPosts();
 const { prev, next } = getNeighbors(posts, url);
-const tags = data.tags;
-const typeLabel = materialTypeLabel(data.materialType);
 const section = getSection(data.section);
-const hasSourceInfo = data.source || data.author || data.externalUrl || data.license || data.materialType || data.category;
-const filename = data.pdf ? data.pdf.split('/').pop() ?? 'document.pdf' : undefined;
 const downloadName = `${data.title}.pdf`;
 ---
 
-<BaseLayout title={data.title} description={data.summary || typeLabel} type="article" publishedTime={data.date}>
+<BaseLayout title={data.title} description={data.summary || data.title} type="article" publishedTime={data.date}>
   <div class="container translation-page">
     <header class="article-head">
       <nav class="crumbs" aria-label="面包屑">
@@ -56,24 +49,9 @@ const downloadName = `${data.title}.pdf`;
         <div class="article-head-main">
           <h1 class="article-title">{data.title}</h1>
           {data.summary && <p class="article-summary">{data.summary}</p>}
-          {tags.length > 0 && (
-            <div class="article-tags">
-              {tags.map((tag) => (
-                <a class="tag" href={tagUrl(tag)}>#{tag}</a>
-              ))}
-            </div>
-          )}
         </div>
 
         <aside class="article-meta-block" aria-label="资料信息">
-          <div class="article-meta-row">
-            <span>类型</span>
-            <strong><span class="badge badge-material">{typeLabel}</span></strong>
-          </div>
-          <div class="article-meta-row">
-            <span>日期</span>
-            <strong><time datetime={data.date.toISOString()}>{formatDateShort(data.date)}</time></strong>
-          </div>
           <div class="article-meta-row">
             <span>分区</span>
             <strong><a href={sectionUrl(section.slug)}>{section.name}</a></strong>
@@ -90,22 +68,14 @@ const downloadName = `${data.title}.pdf`;
               <strong>{data.subcategory}</strong>
             </div>
           )}
+          <div class="article-meta-row">
+            <span>日期</span>
+            <strong><time datetime={data.date.toISOString()}>{formatDateShort(data.date)}</time></strong>
+          </div>
           {data.source && (
             <div class="article-meta-row">
               <span>来源</span>
               <strong>{data.source}</strong>
-            </div>
-          )}
-          {data.author && (
-            <div class="article-meta-row">
-              <span>作者</span>
-              <strong>{data.author}</strong>
-            </div>
-          )}
-          {data.pdfPages && (
-            <div class="article-meta-row">
-              <span>页数</span>
-              <strong>{data.pdfPages} 页</strong>
             </div>
           )}
         </aside>
@@ -113,63 +83,11 @@ const downloadName = `${data.title}.pdf`;
     </header>
 
     {
-      hasSourceInfo && (
-        <div class="translation-top">
-          <div class="translation-panel expand-panel">
-            <div class="expand-body" style="padding-top: 18px;">
-              {hasBody && Content ? (
-                <div class="prose">
-                  <Content />
-                </div>
-              ) : (
-                <p style="margin:0;color:var(--muted);font-size:14px;">暂无内容</p>
-              )}
-            </div>
+      hasBody && (
+        <div class="article-layout material-body">
+          <div class="prose">
+            <Content />
           </div>
-          <aside class="source-card">
-            <dl class="source-list" style="padding-top: 14px;">
-              <div class="source-row">
-                <dt>类型</dt>
-                <dd>{typeLabel}</dd>
-              </div>
-              <div class="source-row">
-                <dt>分区</dt>
-                <dd>
-                  <a href={sectionUrl(section.slug)}>{section.name}</a>
-                  {data.category && <> / {data.category}</>}
-                  {data.subcategory && <> / {data.subcategory}</>}
-                </dd>
-              </div>
-              {data.source && (
-                <div class="source-row">
-                  <dt>来源</dt>
-                  <dd>{data.source}</dd>
-                </div>
-              )}
-              {data.author && (
-                <div class="source-row">
-                  <dt>作者</dt>
-                  <dd>{data.author}</dd>
-                </div>
-              )}
-              {data.externalUrl && (
-                <div class="source-row">
-                  <dt>原文链接</dt>
-                  <dd>
-                    <a href={data.externalUrl} target="_blank" rel="noopener noreferrer">
-                      {data.externalUrl} <Icon name="external-link" size={13} />
-                    </a>
-                  </dd>
-                </div>
-              )}
-              {data.license && (
-                <div class="source-row">
-                  <dt>版权</dt>
-                  <dd>{data.license}</dd>
-                </div>
-              )}
-            </dl>
-          </aside>
         </div>
       )
     }
@@ -177,36 +95,31 @@ const downloadName = `${data.title}.pdf`;
     {
       data.pdf && (
         <>
-          <PdfReader src={data.pdf} title={data.title} storageKey={url} filename={filename} />
+          <PdfReader src={data.pdf} title={data.title} storageKey={url} filename={data.pdf.split('/').pop() ?? 'document.pdf'} />
           <div class="reader-actions">
             <a class="btn btn-primary" href={data.pdf} download={downloadName}>
               <Icon name="download" size={17} />
               下载 PDF
             </a>
+            {data.externalUrl && (
+              <a class="btn btn-outline" href={data.externalUrl} target="_blank" rel="noopener noreferrer">
+                <Icon name="external-link" size={16} />
+                访问原文
+              </a>
+            )}
           </div>
         </>
       )
     }
 
     {
-      data.externalUrl && (
+      !data.pdf && data.externalUrl && (
         <div class="reader-actions">
           <a class="btn btn-primary" href={data.externalUrl} target="_blank" rel="noopener noreferrer">
             <Icon name="external-link" size={17} />
             访问原文
           </a>
         </div>
-      )
-    }
-
-    {
-      (data.license || SITE.license) && (
-        <footer class="article-footer">
-          <div class="license-note">
-            <Icon name="info" size={16} />
-            <span>{data.license || SITE.license}</span>
-          </div>
-        </footer>
       )
     }
 

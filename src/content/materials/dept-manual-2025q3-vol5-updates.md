@@ -1,7 +1,7 @@
 ---
-title: "LAPD 部门手册 2025 Q3 · 第 5 卷 季度更新"
+title: "LAPD 部门手册 2025 Q3 · 第 5 卷 文书与内勤事务"
 date: 2025-09-30
-summary: "第 5 卷：2025-04-01 至 2025-09-30 更新。"
+summary: "第 5 卷：2025 Q3 季度更新。"
 tags: ["部门手册", "2025 Q3", "季度更新"]
 draft: false
 section: "department-manual"

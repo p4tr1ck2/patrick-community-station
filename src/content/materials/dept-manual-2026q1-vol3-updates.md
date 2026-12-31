@@ -1,7 +1,7 @@
 ---
-title: "LAPD 部门手册 2026 Q1 · 第 3 卷 季度更新"
+title: "LAPD 部门手册 2026 Q1 · 第 3 卷 监督"
 date: 2026-03-31
-summary: "第 3 卷：2026-01-01 至 2026-03-31 更新。"
+summary: "第 3 卷：2026 Q1 季度更新。"
 tags: ["部门手册", "2026 Q1", "季度更新"]
 draft: false
 section: "department-manual"

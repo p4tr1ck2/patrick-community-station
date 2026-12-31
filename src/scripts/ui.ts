@@ -409,6 +409,8 @@ function initNavigationFeedback() {
   );
 }
 
+import { initSearch } from './search';
+
 export function initUI() {
   initTheme();
   initHeader();
@@ -419,4 +421,5 @@ export function initUI() {
   initReveal();
   initHeroSlider();
   initNavigationFeedback();
+  initSearch();
 }

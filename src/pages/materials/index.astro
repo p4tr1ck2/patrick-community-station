@@ -17,9 +17,7 @@ const sections = LIBRARY_SECTIONS.map((section) => {
     .map(([name, count]) => ({ name, count }))
     .sort((a, b) => b.name.localeCompare(a.name, 'zh-Hans-CN'));
   return { ...section, count: items.length, categories };
-});
-
-const nonEmptySections = sections.filter((s) => s.count > 0).length;
+}).filter((section) => section.count > 0);
 ---
 
 <BaseLayout title="资料库" description="资料库">
@@ -28,37 +26,28 @@ const nonEmptySections = sections.filter((s) => s.count > 0).length;
       <div class="page-head-main">
         <h1 class="page-title">资料库</h1>
       </div>
-      <span class="page-stat"><strong>{materials.length}</strong><span>份资料 · {nonEmptySections} 个分区</span></span>
+      <span class="page-stat"><strong>{materials.length}</strong><span>份资料</span></span>
     </header>
 
     {
-      materials.length > 0 ? (
+      sections.length > 0 ? (
         <div class="library-sections">
-          {sections.map((section, index) => (
-            <a class:list={['library-section-card', { 'is-empty': section.count === 0 }]} href={sectionUrl(section.slug)}>
-              <div class="library-section-top">
-                <span class="library-section-index">{String(index + 1).padStart(2, '0')}</span>
+          {sections.map((section) => (
+            <a class="library-section-card" href={sectionUrl(section.slug)}>
+              <div class="library-section-head">
+                <h2>{section.name}</h2>
                 <span class="library-section-count">{section.count} 份</span>
               </div>
-              <div class="library-section-main">
-                <h2>{section.name}</h2>
-                <p class="library-section-en">{section.en}</p>
-              </div>
-              <div class="library-cat-list">
-                {section.categories.length > 0 ? (
-                  section.categories.map((cat) => (
-                    <span class="library-cat-chip">
-                      {cat.name}
-                      <b>{cat.count}</b>
-                    </span>
-                  ))
-                ) : (
-                  <span class="library-cat-empty">暂无资料</span>
-                )}
-              </div>
-              <span class="library-section-go">
-                进入分区
-                <Icon name="arrow-right" size={15} />
+              <ul class="library-cat-list">
+                {section.categories.map((cat) => (
+                  <li>
+                    <span>{cat.name}</span>
+                    <b>{cat.count}</b>
+                  </li>
+                ))}
+              </ul>
+              <span class="library-section-arrow" aria-hidden="true">
+                <Icon name="arrow-up-right" size={18} />
               </span>
             </a>
           ))}

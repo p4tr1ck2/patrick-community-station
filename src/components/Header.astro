@@ -51,9 +51,9 @@ function isActive(item: (typeof NAV)[number]): boolean {
     </nav>
 
     <div class="header-actions">
-      <a class="icon-btn hide-md" href="/search/" aria-label="搜索" title="搜索">
+      <button class="icon-btn" type="button" data-search-open aria-label="搜索" title="搜索">
         <Icon name="search" size={20} />
-      </a>
+      </button>
       <button class="icon-btn" type="button" data-theme-toggle aria-label="切换主题" title="切换主题">
         <span class="theme-icon theme-icon-light"><Icon name="sun" size={19} /></span>
         <span class="theme-icon theme-icon-dark"><Icon name="moon" size={19} /></span>

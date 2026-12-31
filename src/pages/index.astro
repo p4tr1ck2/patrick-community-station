@@ -5,21 +5,23 @@ import PostList from '../components/PostList.astro';
 import TranslationCard from '../components/TranslationCard.astro';
 import PdfCover from '../components/PdfCover.astro';
 import { SITE } from '../config';
-import { collectTags, formatDateShort, getAllPosts, getTranslations } from '../lib/posts';
+import { formatDateShort, getAllPosts, getMaterials, getTranslations } from '../lib/posts';
 
-const [allPosts, translations] = await Promise.all([getAllPosts(), getTranslations()]);
+const [allPosts, translations, materials] = await Promise.all([getAllPosts(), getTranslations(), getMaterials()]);
 const recent = allPosts.slice(0, 6);
-const noteCount = allPosts.length - translations.length;
-const tagCount = collectTags(allPosts).length;
+
+// 首页大 Banner 优先展示 2026 Q2 部门手册
+const manual2026q2 = materials.filter((m) => m.section === 'department-manual' && m.category === '2026 Q2');
+const manualBanner = manual2026q2.find((m) => m.id.includes('vol0')) ?? manual2026q2[0];
 const featuredSlides = translations.slice(0, 4);
 
 const quickLinks = [
-  { href: '/translations/', icon: 'translate', label: '译文库', sub: 'Translations' },
-  { href: '/materials/', icon: 'folder-open', label: '资料', sub: 'Materials' },
-  { href: '/articles/', icon: 'file', label: '文章', sub: 'Articles' },
-  { href: '/archive/', icon: 'archive', label: '归档', sub: 'Archive' },
-  { href: '/tags/', icon: 'tag', label: '标签', sub: 'Tags' },
-  { href: '/search/', icon: 'search', label: '搜索', sub: 'Search' },
+  { href: '/translations/', icon: 'translate', label: '译文库' },
+  { href: '/materials/', icon: 'folder-open', label: '资料库' },
+  { href: '/articles/', icon: 'file', label: '文章' },
+  { href: '/archive/', icon: 'archive', label: '归档' },
+  { href: '/tags/', icon: 'tag', label: '标签' },
+  { href: '/links/', icon: 'link', label: '友链' },
 ];
 ---
 
@@ -29,31 +31,63 @@ const quickLinks = [
       <h1 class="hero-quote">{SITE.tagline || SITE.name}</h1>
       {SITE.intro && <p class="hero-intro">{SITE.intro}</p>}
 
-      <form class="hero-search" action="/search/" method="get" role="search">
-        <label class="sr-only" for="hero-search-input">搜索</label>
-        <span class="hero-search-icon" aria-hidden="true"><Icon name="search" size={22} /></span>
-        <input
-          id="hero-search-input"
-          name="q"
-          type="search"
-          placeholder="搜索…"
-          autocomplete="off"
-          spellcheck="false"
-        />
-        <button type="submit">搜索</button>
-      </form>
-
-      <p class="hero-meta">
-        译文 {String(translations.length).padStart(2, '0')} · 笔记 {String(noteCount).padStart(2, '0')} · 标签 {String(tagCount).padStart(2, '0')}
-        <span class="hero-meta-sep">/</span>
-        <a href="/translations/">译文库</a>
-        <a href="/articles/">文章</a>
-      </p>
+      <div class="hero-search-wrap" data-search data-search-mode="inline">
+        <form class="hero-search" role="search" data-search-form>
+          <label class="sr-only" for="hero-search-input">搜索</label>
+          <span class="hero-search-icon" aria-hidden="true"><Icon name="search" size={22} /></span>
+          <input
+            id="hero-search-input"
+            type="search"
+            placeholder="搜索手册、资料或文章…"
+            autocomplete="off"
+            spellcheck="false"
+            data-search-input
+          />
+          <button type="submit">搜索</button>
+        </form>
+        <div class="search-panel" data-search-results hidden></div>
+      </div>
     </section>
   </div>
 
   {
-    featuredSlides.length > 0 && (
+    manualBanner ? (
+      <section class="hero-feature-wrap" aria-label="LAPD 部门手册 2026 Q2">
+        <div class="container">
+          <div class="hero-feature">
+            <div class="hero-feature-topbar">
+              <span class="hf-label">部门手册</span>
+              <a class="link-more" href="/materials/sections/department-manual/#cat-1">
+                查看 2026 Q2
+                <Icon name="arrow-right" size={15} />
+              </a>
+            </div>
+            <div class="hero-slider">
+              <article class="hero-feature-slide is-active">
+                <a class="hf-visual" href={manualBanner.url} aria-label={manualBanner.title}>
+                  {manualBanner.pdf && <PdfCover class="hf-cover" src={manualBanner.pdf} alt={manualBanner.title} />}
+                </a>
+                <div class="hf-info">
+                  <div class="hf-meta">
+                    <span>2026 Q2</span>
+                    <span>{manual2026q2.length} 份</span>
+                    <span>PDF</span>
+                  </div>
+                  <h2 class="hf-title">LAPD 部门手册 2026 Q2</h2>
+                  <div class="hf-foot">
+                    <span class="hf-author">{formatDateShort(manualBanner.date)}</span>
+                    <a class="dash-link" href={manualBanner.url}>
+                      阅读第 0 卷
+                      <Icon name="arrow-right" size={15} />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    ) : featuredSlides.length > 0 && (
       <section class="hero-feature-wrap" aria-label="精选译文">
         <div class="container">
           <div class="hero-feature" data-hero-slider>
@@ -66,15 +100,9 @@ const quickLinks = [
                 </button>
               )}
             </div>
-
             <div class="hero-slider">
               {featuredSlides.map((post, index) => (
-                <article
-                  class:list={['hero-feature-slide', { 'is-active': index === 0 }]}
-                  data-hero-slide
-                  aria-hidden={index === 0 ? undefined : 'true'}
-                  inert={index !== 0 ? true : undefined}
-                >
+                <article class:list={['hero-feature-slide', { 'is-active': index === 0 }]} data-hero-slide aria-hidden={index === 0 ? undefined : 'true'} inert={index !== 0 ? true : undefined}>
                   <a class="hf-visual" href={post.url} aria-label={post.title}>
                     {post.pdf && <PdfCover class="hf-cover" src={post.pdf} alt={post.title} />}
                   </a>
@@ -82,11 +110,9 @@ const quickLinks = [
                     <div class="hf-meta">
                       <span>PDF{post.pdfPages ? ` · ${post.pdfPages} 页` : ''}</span>
                       <span>{formatDateShort(post.date)}</span>
-                      {post.language && <span>{post.language}</span>}
                     </div>
                     <h2 class="hf-title">{post.title}</h2>
                     {post.originalTitle && <p class="hf-orig">{post.originalTitle}</p>}
-                    {post.summary && <p class="hf-summary">{post.summary}</p>}
                     <div class="hf-foot">
                       <span class="hf-author">{post.originalAuthor}</span>
                       <a class="dash-link" href={post.url}>
@@ -98,23 +124,14 @@ const quickLinks = [
                 </article>
               ))}
             </div>
-
             {featuredSlides.length > 1 && (
               <div class="hero-stage-bottom">
                 <div class="hero-dots" role="group" aria-label="切换译文">
                   {featuredSlides.map((post, index) => (
-                    <button
-                      type="button"
-                      class:list={['hero-dot', { 'is-active': index === 0 }]}
-                      data-hero-dot
-                      aria-label={post.title}
-                      aria-current={index === 0 ? 'true' : 'false'}
-                    />
+                    <button type="button" class:list={['hero-dot', { 'is-active': index === 0 }]} data-hero-dot aria-label={post.title} aria-current={index === 0 ? 'true' : 'false'} />
                   ))}
                 </div>
-                <span class="hero-counter" aria-hidden="true">
-                  <span data-hero-current>01</span> / {String(featuredSlides.length).padStart(2, '0')}
-                </span>
+                <span class="hero-counter" aria-hidden="true"><span data-hero-current>01</span> / {String(featuredSlides.length).padStart(2, '0')}</span>
               </div>
             )}
           </div>
@@ -139,9 +156,7 @@ const quickLinks = [
       translations.length > 0 && (
         <section class="home-section" aria-labelledby="home-translations">
           <div class="section-head" data-reveal>
-            <div>
-              <h2 class="section-title" id="home-translations">译文库</h2>
-            </div>
+            <h2 class="section-title" id="home-translations">译文库</h2>
             <a class="link-more" href="/translations/">
               查看全部
               <Icon name="arrow-right" size={15} />
@@ -168,7 +183,6 @@ const quickLinks = [
                 <Icon name={item.icon} size={28} strokeWidth={1.6} />
               </span>
               <span class="quick-label">{item.label}</span>
-              <span class="quick-sub">{item.sub}</span>
             </a>
           ))
         }

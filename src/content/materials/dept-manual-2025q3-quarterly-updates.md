@@ -1,7 +1,7 @@
 ---
-title: "LAPD 部门手册 2025 Q3 · 季度更新汇编"
+title: "LAPD 部门手册 2025 Q3 · 季度更新"
 date: 2025-09-30
-summary: "2025 年第三季度季度更新汇编。"
+summary: "2025 Q3 季度更新。"
 tags: ["部门手册", "2025 Q3", "季度更新"]
 draft: false
 section: "department-manual"

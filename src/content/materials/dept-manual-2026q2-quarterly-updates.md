@@ -1,7 +1,7 @@
 ---
-title: "LAPD 部门手册 2026 Q2 · 季度更新汇编"
+title: "LAPD 部门手册 2026 Q2 · 季度更新"
 date: 2026-06-30
-summary: "2026 年第二季度季度更新汇编。"
+summary: "2026 Q2 季度更新。"
 tags: ["部门手册", "2026 Q2", "季度更新"]
 draft: false
 section: "department-manual"

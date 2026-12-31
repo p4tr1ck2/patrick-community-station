@@ -1,7 +1,7 @@
 ---
-title: "LAPD 部门手册 2024 Q3 · 季度更新汇编"
+title: "LAPD 部门手册 2024 Q3 · 季度更新"
 date: 2024-09-30
-summary: "2024 年第三季度季度更新汇编。"
+summary: "2024 Q3 季度更新。"
 tags: ["部门手册", "2024 Q3", "季度更新"]
 draft: false
 section: "department-manual"

@@ -26,7 +26,7 @@ export const SITE = {
   /** 作者头像（放在 public/images/ 下） */
   avatar: '/images/avatar.jpg',
   /** 首页大标题（留空则显示站点名称） */
-  tagline: '',
+  tagline: '网络无限宽广。',
   /** 首页简介（留空则不显示） */
   intro: '',
   /** 页脚备案信息，没有就留空 */

@@ -4436,3 +4436,17 @@ body.nav-open .brand-logo-dark {
     height: 40px;
   }
 }
+
+/* ==========================================================================
+   Footer logo sizing
+   ========================================================================== */
+.footer-logo {
+  width: 132px;
+  height: auto;
+}
+
+@media (max-width: 720px) {
+  .footer-logo {
+    width: 96px;
+  }
+}

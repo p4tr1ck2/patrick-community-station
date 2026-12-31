@@ -1,5 +1,5 @@
 ---
-title: "Arson Investigations Oct 2018"
+title: "纵火调查 2018年10月"
 date: 2018-10-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

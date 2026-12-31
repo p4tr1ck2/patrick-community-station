@@ -1,5 +1,5 @@
 ---
-title: "Investigation of Bomb Threats Feb 2020"
+title: "炸弹威胁调查 2020年2月"
 date: 2020-02-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

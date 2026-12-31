@@ -1,11 +1,11 @@
 ---
-title: "2019 FieldTrainingManual"
+title: "2019年外勤训练手册"
 date: 2019-01-01
 summary: ""
-tags: ["参考资料","培训与测试","训练手册"]
+tags: ["训练与教育","继续教育","训练手册"]
 draft: false
-section: "references"
-category: "培训与测试"
+section: "training-education"
+category: "继续教育"
 subcategory: "训练手册"
 materialType: original
 source: "LAPD"

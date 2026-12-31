@@ -1,5 +1,5 @@
 ---
-title: "Firearm Selection April 2020"
+title: "枪支选择 2020年4月"
 date: 2020-04-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

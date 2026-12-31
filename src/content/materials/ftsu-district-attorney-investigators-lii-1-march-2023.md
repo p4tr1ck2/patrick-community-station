@@ -1,5 +1,5 @@
 ---
-title: "District Attorney Investigators LII-1 March 2023"
+title: "地区检察官调查员 LII-1 2023年3月"
 date: 2023-03-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

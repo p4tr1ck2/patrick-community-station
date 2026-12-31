@@ -1,5 +1,5 @@
 ---
-title: "【已被取代-8.1】UOF Directive No 8 Electronic Control Device Taser 7 September 2023"
+title: "【已被取代-8.1】使用武力指令第8号：电击器 Taser 7（2023-09）"
 date: 2023-01-01
 summary: ""
 tags: ["训练与教育","FTSU","旧版存档"]

@@ -1,5 +1,5 @@
 ---
-title: "Tactical Concepts No. 10 - Background Awareness, July 2024"
+title: "战术概念 第10号 - 背景意识，2024年7月"
 date: 2024-07-01
 summary: ""
 tags: ["训练与教育","FTSU","战术概念"]

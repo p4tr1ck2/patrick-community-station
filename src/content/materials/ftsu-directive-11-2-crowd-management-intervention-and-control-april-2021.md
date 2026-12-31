@@ -1,5 +1,5 @@
 ---
-title: "【官网已下架】Directive 11.2 Crowd Management Intervention and Control April 2021"
+title: "【官网已下架】人群管理干预与控制指令 11.2（2021-04）"
 date: 2021-01-01
 summary: ""
 tags: ["训练与教育","FTSU","旧版存档"]

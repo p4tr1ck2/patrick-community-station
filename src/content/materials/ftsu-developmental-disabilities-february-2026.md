@@ -1,5 +1,5 @@
 ---
-title: "Developmental Disabilities February 2026"
+title: "发育障碍 2026年2月"
 date: 2026-02-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

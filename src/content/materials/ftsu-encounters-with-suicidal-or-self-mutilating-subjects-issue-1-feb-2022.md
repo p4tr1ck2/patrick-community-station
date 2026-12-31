@@ -1,5 +1,5 @@
 ---
-title: "Encounters with Suicidal or Self-Mutilating Subjects Issue 1 Feb 2022"
+title: "与有自杀或自残倾向者的接触（第1期）2022年2月"
 date: 2022-02-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

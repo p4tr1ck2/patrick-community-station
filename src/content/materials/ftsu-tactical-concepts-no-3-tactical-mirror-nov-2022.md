@@ -1,5 +1,5 @@
 ---
-title: "Tactical Concepts No. 3 - Tactical Mirror, Nov 2022"
+title: "战术概念第3号 - 战术镜，2022年11月"
 date: 2022-11-01
 summary: ""
 tags: ["训练与教育","FTSU","战术概念"]

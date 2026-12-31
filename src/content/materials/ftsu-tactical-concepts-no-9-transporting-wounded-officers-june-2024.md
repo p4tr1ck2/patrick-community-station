@@ -1,5 +1,5 @@
 ---
-title: "Tactical Concepts No. 9 - Transporting Wounded Officers, June 2024"
+title: "战术概念第9号 - 运送受伤警员，2024年6月"
 date: 2024-06-01
 summary: ""
 tags: ["训练与教育","FTSU","战术概念"]

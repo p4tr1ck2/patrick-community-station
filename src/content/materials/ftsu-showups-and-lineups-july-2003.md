@@ -1,5 +1,5 @@
 ---
-title: "Showups and Lineups July 2003"
+title: "指认与列队辨认 2003年7月"
 date: 2003-07-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

@@ -1,5 +1,5 @@
 ---
-title: "Three Officer Unit Tactics May 2017"
+title: "三名警员小组战术 2017年5月"
 date: 2017-05-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

@@ -1,5 +1,5 @@
 ---
-title: "Preliminary Investigation of Sexual Assault Crimes Parts 1 2024"
+title: "性侵犯罪初步调查 第1部分 2024年"
 date: 2024-01-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

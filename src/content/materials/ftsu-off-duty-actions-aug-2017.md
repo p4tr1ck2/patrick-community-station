@@ -1,5 +1,5 @@
 ---
-title: "Off Duty Actions Aug 2017"
+title: "非执勤期间行为 2017年8月"
 date: 2017-08-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

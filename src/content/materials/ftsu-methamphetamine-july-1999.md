@@ -1,5 +1,5 @@
 ---
-title: "Methamphetamine July 1999"
+title: "甲基苯丙胺 1999年7月"
 date: 1999-07-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

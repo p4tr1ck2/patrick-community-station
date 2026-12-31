@@ -1,5 +1,5 @@
 ---
-title: "Foreign Language Interpreters and Resources 2020"
+title: "外语口译员与资源 2020年"
 date: 2020-01-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

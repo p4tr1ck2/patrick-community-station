@@ -1,5 +1,5 @@
 ---
-title: "Phencyclidine Part II Contamination April 2023"
+title: "苯环己哌啶第二部分 污染 2023年4月"
 date: 2023-04-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

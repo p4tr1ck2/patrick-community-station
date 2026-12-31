@@ -1,5 +1,5 @@
 ---
-title: "U-VISA AND T-VISA"
+title: "U签证和T签证"
 date: 2026-09-30
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

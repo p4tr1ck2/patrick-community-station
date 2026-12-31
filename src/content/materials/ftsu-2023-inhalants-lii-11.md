@@ -1,5 +1,5 @@
 ---
-title: "2023 Inhalants LII-11"
+title: "2023年吸入剂 LII-11"
 date: 2023-01-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

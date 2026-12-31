@@ -1,5 +1,5 @@
 ---
-title: "Metro Red and Purple Subway System - Part 1 Operations May 2024"
+title: "都市地铁红线和紫线系统 - 第一部分 运营 2024年5月"
 date: 2024-05-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

@@ -1,5 +1,5 @@
 ---
-title: "Command and Control July 2018"
+title: "指挥与控制 2018年7月"
 date: 2018-07-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

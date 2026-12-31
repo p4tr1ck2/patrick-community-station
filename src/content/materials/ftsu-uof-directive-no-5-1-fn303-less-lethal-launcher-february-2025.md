@@ -1,5 +1,5 @@
 ---
-title: "UOF Directive No. 5.1 - FN303 Less-Lethal Launcher February 2025"
+title: "武力使用第 5.1 号指令 - FN303 低致命性发射器 2025年2月"
 date: 2025-02-01
 summary: ""
 tags: ["训练与教育","FTSU","战术指令"]

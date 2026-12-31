@@ -1,5 +1,5 @@
 ---
-title: "Landlord-Tenant Disputes Volume LI, Issue 3, September 2022"
+title: "房东与租户纠纷 第51卷 第3期 2022年9月"
 date: 2022-09-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

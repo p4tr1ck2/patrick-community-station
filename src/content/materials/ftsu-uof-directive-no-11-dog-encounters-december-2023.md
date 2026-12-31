@@ -1,5 +1,5 @@
 ---
-title: "UOF Directive No. 11 - Dog Encounters December 2023"
+title: "武力使用第 11 号指令 - 犬只遭遇 2023年12月"
 date: 2023-12-01
 summary: ""
 tags: ["训练与教育","FTSU","战术指令"]

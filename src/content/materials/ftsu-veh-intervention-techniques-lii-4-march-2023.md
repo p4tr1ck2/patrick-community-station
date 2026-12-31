@@ -1,5 +1,5 @@
 ---
-title: "Veh Intervention Techniques LII-4 March 2023"
+title: "车辆干预技术 LII-4 2023年3月"
 date: 2023-03-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

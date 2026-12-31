@@ -1,5 +1,5 @@
 ---
-title: "Oxycontin Dec 2001"
+title: "奥施康定 2001年12月"
 date: 2001-12-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

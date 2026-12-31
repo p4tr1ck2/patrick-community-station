@@ -1,5 +1,5 @@
 ---
-title: "Elder and Dependent Adult Abuse May 2026"
+title: "虐待老人及需要照料的成年人 2026年5月"
 date: 2026-05-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

@@ -1,5 +1,5 @@
 ---
-title: "Narcotic Analgesics April 2023"
+title: "麻醉性镇痛药 2023年4月"
 date: 2023-04-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

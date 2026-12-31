@@ -1,5 +1,5 @@
 ---
-title: "Terrorism Part II Post Homicide Bomb 2020"
+title: "恐怖主义 第二部分：自杀式炸弹袭击后处置 2020"
 date: 2020-01-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

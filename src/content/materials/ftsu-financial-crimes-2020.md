@@ -1,5 +1,5 @@
 ---
-title: "Financial Crimes 2020"
+title: "金融犯罪 2020年"
 date: 2020-01-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

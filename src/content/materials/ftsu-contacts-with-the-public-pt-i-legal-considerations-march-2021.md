@@ -1,5 +1,5 @@
 ---
-title: "Contacts With the Public Pt I Legal Considerations March 2021"
+title: "与公众接触（第一部分：法律考量）2021年3月"
 date: 2021-03-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

@@ -1,5 +1,5 @@
 ---
-title: "Tactical Concepts Assessment No 16 November 2025"
+title: "战术概念评估 第16号 2025年11月"
 date: 2025-11-01
 summary: ""
 tags: ["训练与教育","FTSU","战术概念"]

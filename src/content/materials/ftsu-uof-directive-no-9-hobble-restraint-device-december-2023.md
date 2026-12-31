@@ -1,5 +1,5 @@
 ---
-title: "UOF Directive No. 9 - Hobble Restraint Device December 2023"
+title: "武力使用第 9 号指令 - 腿部束缚装置 2023年12月"
 date: 2023-12-01
 summary: ""
 tags: ["训练与教育","FTSU","战术指令"]

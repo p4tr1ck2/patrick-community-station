@@ -1,5 +1,5 @@
 ---
-title: "Lysergic Acid Diethylamide Aug 2023"
+title: "麦角酸二乙酰胺 2023年8月"
 date: 2023-08-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

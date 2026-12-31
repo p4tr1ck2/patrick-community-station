@@ -2,10 +2,10 @@
 title: "交通事故调查-中级-1"
 date: 2020-01-01
 summary: ""
-tags: ["参考资料","培训与测试","训练手册"]
+tags: ["训练与教育","继续教育","训练手册"]
 draft: false
-section: "references"
-category: "培训与测试"
+section: "training-education"
+category: "继续教育"
 subcategory: "训练手册"
 materialType: original
 source: "LAPD"

@@ -1,5 +1,5 @@
 ---
-title: "Police Commission Permits 2024"
+title: "警察委员会许可 2024年"
 date: 2024-01-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

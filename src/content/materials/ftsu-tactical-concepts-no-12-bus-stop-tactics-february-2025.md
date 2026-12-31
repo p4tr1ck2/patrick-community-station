@@ -1,5 +1,5 @@
 ---
-title: "Tactical Concepts No. 12 - Bus Stop Tactics February 2025"
+title: "战术概念第12号 - 公交车站战术，2025年2月"
 date: 2025-02-01
 summary: ""
 tags: ["训练与教育","FTSU","战术概念"]

@@ -1,5 +1,5 @@
 ---
-title: "Use of Force Directive Electronic Control Device Taser 7 8.1 December 2025"
+title: "武力使用指令 电子控制设备泰瑟 7 8.1 2025年12月"
 date: 2025-12-01
 summary: ""
 tags: ["训练与教育","FTSU","战术指令"]

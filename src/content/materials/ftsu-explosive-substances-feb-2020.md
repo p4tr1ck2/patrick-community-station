@@ -1,5 +1,5 @@
 ---
-title: "Explosive Substances Feb 2020"
+title: "爆炸物 2020年2月"
 date: 2020-02-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

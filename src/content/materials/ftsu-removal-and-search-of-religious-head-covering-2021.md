@@ -1,5 +1,5 @@
 ---
-title: "Removal and Search of Religious Head Covering 2021"
+title: "移除和搜查宗教头巾 2021"
 date: 2021-01-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

@@ -1,5 +1,5 @@
 ---
-title: "Foot Beats 2024"
+title: "步巡区域 2024年"
 date: 2024-01-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

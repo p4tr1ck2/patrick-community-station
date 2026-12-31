@@ -1,5 +1,5 @@
 ---
-title: "Tactical Concepts No. 11 - Weapons Other Than Firearms, July 2024"
+title: "战术概念第11号 - 非枪械武器，2024年7月"
 date: 2024-07-01
 summary: ""
 tags: ["训练与教育","FTSU","战术概念"]

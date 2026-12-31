@@ -1,5 +1,5 @@
 ---
-title: "UOF Directive No. 3.1 - 40mm Less-Lethal Launcher February 2025"
+title: "武力使用第 3.1 号指令 - 40 毫米低致命性发射器 2025年2月"
 date: 2025-02-01
 summary: ""
 tags: ["训练与教育","FTSU","战术指令"]

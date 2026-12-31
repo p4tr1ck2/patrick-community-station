@@ -1,5 +1,5 @@
 ---
-title: "Tactical Concepts No. 6 - Armed Suspects in Public, May 2024"
+title: "战术概念第6号 - 公共场所的持枪嫌疑人，2024年5月"
 date: 2024-05-01
 summary: ""
 tags: ["训练与教育","FTSU","战术概念"]

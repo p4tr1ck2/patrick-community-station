@@ -1,11 +1,11 @@
 ---
-title: "LAPD SGT 2016 Test 3"
+title: "2016年洛杉矶警察局警司考试 3"
 date: 2016-01-01
 summary: ""
-tags: ["参考资料","培训与测试","警司晋升测试"]
+tags: ["训练与教育","晋升考试","警司晋升测试"]
 draft: false
-section: "references"
-category: "培训与测试"
+section: "training-education"
+category: "晋升考试"
 subcategory: "警司晋升测试"
 materialType: original
 source: "LAPD"

@@ -1,5 +1,5 @@
 ---
-title: "Handcuffing Vol LI Issue 2 July 2022"
+title: "手铐使用 第51卷 第2期 2022年7月"
 date: 2022-07-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

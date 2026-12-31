@@ -1,5 +1,5 @@
 ---
-title: "Diplomatic and Consular Relations August 2023"
+title: "外交与领事关系 2023年8月"
 date: 2023-08-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

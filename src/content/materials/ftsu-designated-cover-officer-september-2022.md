@@ -1,5 +1,5 @@
 ---
-title: "Designated Cover Officer September 2022"
+title: "指定掩护警员 2022年9月"
 date: 2022-09-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

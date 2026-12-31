@@ -1,5 +1,5 @@
 ---
-title: "Tactical Concepts Firearm Safety No 17 November 2025"
+title: "战术概念 枪支安全 第17号 2025年11月"
 date: 2025-11-01
 summary: ""
 tags: ["训练与教育","FTSU","战术概念"]

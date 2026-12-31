@@ -1,5 +1,5 @@
 ---
-title: "Human Trafficking, Dec 2023"
+title: "人口贩卖 2023年12月"
 date: 2023-12-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

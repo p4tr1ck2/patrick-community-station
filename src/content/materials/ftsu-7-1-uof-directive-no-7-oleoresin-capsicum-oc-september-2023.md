@@ -1,5 +1,5 @@
 ---
-title: "【已被取代-7.1】UOF Directive No 7 Oleoresin Capsicum OC September 2023"
+title: "【已被取代-7.1】使用武力指令第7号：胡椒喷雾（OC）（2023-09）"
 date: 2023-01-01
 summary: ""
 tags: ["训练与教育","FTSU","旧版存档"]

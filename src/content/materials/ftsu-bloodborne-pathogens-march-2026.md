@@ -1,5 +1,5 @@
 ---
-title: "Bloodborne Pathogens March 2026"
+title: "血源性病原体 2026年3月"
 date: 2026-03-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

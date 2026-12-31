@@ -1,5 +1,5 @@
 ---
-title: "Anti Discrimination Harrassment, and Retaliation August 2021"
+title: "反歧视、骚扰和报复 2021年8月"
 date: 2021-01-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

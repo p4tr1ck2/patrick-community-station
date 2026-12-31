@@ -1,5 +1,5 @@
 ---
-title: "Tactical Hand and Arm Signals Oct 2020"
+title: "战术手势与臂势信号 2020年10月"
 date: 2020-10-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

@@ -1,5 +1,5 @@
 ---
-title: "Perimeter and Checkpoint Vehicle Stop Tactics wth Potentially Arm 2022"
+title: "周界与检查站车辆拦截战术（针对可能携带武器者）2022年"
 date: 2022-01-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

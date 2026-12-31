@@ -1,5 +1,5 @@
 ---
-title: "Interacting with Individuals Who are Deaf, Deafblind, or Hard of Hearing, September 2021"
+title: "与失聪、盲聋或听障人士的互动 2021年9月"
 date: 2021-09-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

@@ -1,5 +1,5 @@
 ---
-title: "Metro Red and Purple Subway System – Part 2 Tac Guide May 2024"
+title: "都市地铁红线和紫线系统 – 第二部分 战术指南 2024年5月"
 date: 2024-05-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

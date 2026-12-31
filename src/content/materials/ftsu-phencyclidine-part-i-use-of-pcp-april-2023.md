@@ -1,5 +1,5 @@
 ---
-title: "Phencyclidine, Part I Use of PCP April 2023"
+title: "苯环己哌啶，第一部分 PCP的使用 2023年4月"
 date: 2023-04-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

@@ -1,5 +1,5 @@
 ---
-title: "Noise Enforcement June 2021"
+title: "噪音执法 2021年6月"
 date: 2021-06-01
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]

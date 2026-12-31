@@ -32,6 +32,7 @@ export const DEFAULT_SECTION: LibrarySectionSlug = 'references';
 
 /** 分类显示顺序（与 Obsidian 资料库一致）；未列出的分类按中文排序 */
 export const CATEGORY_ORDER: Partial<Record<LibrarySectionSlug, string[]>> = {
+  'department-manual': ['2026 Q2', '2026 Q1', '2025 Q3', '2024 Q3', '历史版本'],
   'training-education': ['FTSU', '警校课程', '继续教育', '晋升考试'],
   'law-enforcement': ['交通与车辆', '巡逻与拦停', '逮捕、搜查与令状', '使用武力与战术'],
   'investigation-justice': ['侦探行动', '特殊犯罪', '证据与财物', '辨认与访谈'],

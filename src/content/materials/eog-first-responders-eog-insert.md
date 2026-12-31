@@ -1,5 +1,5 @@
 ---
-title: "第一响应者 EOG 插入件"
+title: "一线响应人员 EOG 插入件"
 date: 2020-01-01
 summary: ""
 tags: ["专业单位","应急行动"]

@@ -1,30 +1,10 @@
-type SearchItem = {
-  title: string;
-  summary: string;
-  tags: string[];
-  kind: 'note' | 'translation' | 'material';
-  kindLabel: string;
-  url: string;
-  date: string;
-  extra: string;
-};
-
-let indexPromise: Promise<SearchItem[]> | null = null;
-
-function loadIndex(): Promise<SearchItem[]> {
-  if (!indexPromise) {
-    indexPromise = fetch('/search-index.json')
-      .then((response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response.json() as Promise<SearchItem[]>;
-      })
-      .catch((error) => {
-        indexPromise = null;
-        throw error;
-      });
-  }
-  return indexPromise;
-}
+import {
+  highlightText,
+  loadSearchIndex,
+  metaLine,
+  searchItems,
+  type SearchItem,
+} from './search-core';
 
 const escapeHtml = (value: string) =>
   value
@@ -33,15 +13,6 @@ const escapeHtml = (value: string) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
-
-const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-function highlight(text: string, terms: string[]): string {
-  let html = escapeHtml(text);
-  if (terms.length === 0) return html;
-  const pattern = new RegExp(`(${terms.map((t) => escapeRegExp(escapeHtml(t))).join('|')})`, 'gi');
-  return html.replace(pattern, '<mark>$1</mark>');
-}
 
 function skeletonHtml(): string {
   return Array.from({ length: 3 })
@@ -89,6 +60,23 @@ function createController(root: HTMLElement): SearchController | null {
     window.location.href = href;
   };
 
+  const searchUrl = (query: string) => `/search/?q=${encodeURIComponent(query)}`;
+
+  const goToResults = () => {
+    const query = input.value.trim();
+    if (!query) return;
+    go(searchUrl(query));
+  };
+
+  const hitHtml = (item: SearchItem, terms: string[]) => `
+    <a class="search-hit" href="${escapeHtml(item.url)}">
+      <span class="search-hit-top">
+        <span class="search-hit-kind">${escapeHtml(metaLine(item))}</span>
+      </span>
+      <span class="search-hit-title">${highlightText(item.title, terms)}</span>
+      ${item.summary ? `<span class="search-hit-summary">${highlightText(item.summary, terms)}</span>` : ''}
+    </a>`;
+
   const render = () => {
     if (loading) {
       panel.innerHTML = skeletonHtml();
@@ -104,29 +92,22 @@ function createController(root: HTMLElement): SearchController | null {
 
     const query = input.value.trim();
     const terms = query.split(/\s+/).filter(Boolean);
-    const lowerTerms = terms.map((t) => t.toLowerCase());
     let list: SearchItem[];
-    let heading = '';
+    let total = 0;
+    let foot = '';
 
-    if (lowerTerms.length === 0) {
+    if (terms.length === 0) {
       list = items.slice(0, 6);
-      heading = '最近更新';
     } else {
-      const hay = (item: SearchItem) =>
-        `${item.title} ${item.summary} ${item.tags.join(' ')} ${item.extra} ${item.kindLabel}`.toLowerCase();
-      const score = (item: SearchItem) => {
-        const title = item.title.toLowerCase();
-        const meta = `${item.tags.join(' ')} ${item.extra}`.toLowerCase();
-        let value = 0;
-        if (lowerTerms.every((t) => title.includes(t))) value += 10;
-        if (lowerTerms.some((t) => title.startsWith(t))) value += 4;
-        if (lowerTerms.some((t) => meta.includes(t) || title.includes(t))) value += 2;
-        return value;
-      };
-      list = items
-        .filter((item) => lowerTerms.every((t) => hay(item).includes(t)))
-        .sort((a, b) => score(b) - score(a) || b.date.localeCompare(a.date))
-        .slice(0, 8);
+      const result = searchItems(items, query);
+      total = result.total;
+      list = result.items.slice(0, 12);
+      if (total > 0) {
+        foot = `<a class="search-panel-foot" href="${escapeHtml(searchUrl(query))}">
+          <span>查看全部 ${total} 条结果</span>
+          <span aria-hidden="true">→</span>
+        </a>`;
+      }
     }
 
     if (list.length === 0) {
@@ -136,20 +117,9 @@ function createController(root: HTMLElement): SearchController | null {
     }
 
     panel.innerHTML =
-      (heading ? `<div class="search-panel-head">${heading}</div>` : '') +
-      list
-        .map(
-          (item) => `
-          <a class="search-hit" href="${escapeHtml(item.url)}">
-            <span class="search-hit-top">
-              <span class="search-hit-kind">${escapeHtml(item.kindLabel)}</span>
-              <time>${escapeHtml(item.date)}</time>
-            </span>
-            <span class="search-hit-title">${highlight(item.title, terms)}</span>
-            ${item.summary ? `<span class="search-hit-summary">${highlight(item.summary, terms)}</span>` : ''}
-          </a>`,
-        )
-        .join('');
+      (terms.length === 0 ? '<div class="search-panel-head">最近更新</div>' : '') +
+      list.map((item) => hitHtml(item, terms)).join('') +
+      foot;
     hits = Array.from(panel.querySelectorAll<HTMLAnchorElement>('.search-hit'));
     activeIndex = -1;
   };
@@ -159,7 +129,7 @@ function createController(root: HTMLElement): SearchController | null {
     if (failed && !loading) failed = false;
     loading = true;
     render();
-    loadIndex()
+    loadSearchIndex()
       .then((data) => {
         items = data;
         loading = false;
@@ -180,6 +150,15 @@ function createController(root: HTMLElement): SearchController | null {
     hits[activeIndex]?.scrollIntoView({ block: 'nearest' });
   };
 
+  const submit = () => {
+    const selected = activeIndex >= 0 ? hits[activeIndex] : null;
+    if (selected) {
+      go(selected.getAttribute('href') ?? selected.href);
+      return;
+    }
+    goToResults();
+  };
+
   input.addEventListener('focus', () => {
     show();
     ensure();
@@ -188,6 +167,8 @@ function createController(root: HTMLElement): SearchController | null {
   input.addEventListener('input', () => {
     show();
     ensure();
+    activeIndex = -1;
+    hits.forEach((hit) => hit.classList.remove('is-active'));
     window.clearTimeout(renderTimer);
     renderTimer = window.setTimeout(render, 60);
   });
@@ -201,8 +182,8 @@ function createController(root: HTMLElement): SearchController | null {
       moveActive(-1);
     } else if (event.key === 'Enter') {
       event.preventDefault();
-      const target = hits[activeIndex >= 0 ? activeIndex : 0];
-      if (target) go(target.getAttribute('href') ?? target.href);
+      window.clearTimeout(renderTimer);
+      submit();
     } else if (event.key === 'Escape') {
       hide();
       input.blur();
@@ -212,8 +193,8 @@ function createController(root: HTMLElement): SearchController | null {
   const form = root.querySelector<HTMLFormElement>('form');
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
-    const target = hits[activeIndex >= 0 ? activeIndex : 0];
-    if (target) go(target.getAttribute('href') ?? target.href);
+    window.clearTimeout(renderTimer);
+    submit();
   });
 
   document.addEventListener('pointerdown', (event) => {

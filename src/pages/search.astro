@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout title="搜索" description="搜索资料、译文与文章">
+  <div class="container search-page">
+    <header class="page-head">
+      <div class="page-head-main">
+        <h1 class="page-title">搜索</h1>
+      </div>
+    </header>
+
+    <form class="search-page-form" role="search" data-search-page-form>
+      <span class="search-page-icon" aria-hidden="true"><Icon name="search" size={22} /></span>
+      <label class="sr-only" for="search-page-input">搜索</label>
+      <input
+        id="search-page-input"
+        type="search"
+        name="q"
+        placeholder="搜索手册、资料或文章…"
+        autocomplete="off"
+        spellcheck="false"
+        data-search-page-input
+      />
+      <button class="btn btn-primary" type="submit">搜索</button>
+    </form>
+
+    <p class="search-page-status" data-search-page-status aria-live="polite"></p>
+    <div class="search-page-results" data-search-page-results></div>
+  </div>
+</BaseLayout>
+
+<script>
+  import {
+    highlightText,
+    loadSearchIndex,
+    metaLine,
+    searchItems,
+    type SearchItem,
+  } from '../scripts/search-core';
+
+  const input = document.querySelector<HTMLInputElement>('[data-search-page-input]');
+  const form = document.querySelector<HTMLFormElement>('[data-search-page-form]');
+  const status = document.querySelector<HTMLElement>('[data-search-page-status]');
+  const results = document.querySelector<HTMLElement>('[data-search-page-results]');
+
+  const escapeHtml = (value: string) =>
+    value
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+  const skeletonHtml = (count = 5) =>
+    `<div class="search-page-list">${Array.from({ length: count })
+      .map(
+        () => `
+        <div class="search-result search-result-skeleton" aria-hidden="true">
+          <span class="search-result-top"><span class="sk-line sk-xs"></span></span>
+          <span class="sk-line sk-result-title"></span>
+          <span class="sk-line sk-sub"></span>
+        </div>`,
+      )
+      .join('')}</div>`;
+
+  const resultHtml = (item: SearchItem, terms: string[]) => `
+    <a class="search-result" href="${escapeHtml(item.url)}">
+      <span class="search-result-top">${escapeHtml(metaLine(item))}</span>
+      <strong class="search-result-title">${highlightText(item.title, terms)}</strong>
+      ${item.summary ? `<span class="search-result-summary">${highlightText(item.summary, terms)}</span>` : ''}
+    </a>`;
+
+  if (input && form && status && results) {
+    let items: SearchItem[] | null = null;
+    let loading = false;
+    let failed = false;
+    let debounceTimer: number | undefined;
+
+    const currentQuery = () => input.value.trim();
+
+    const syncUrl = (query: string) => {
+      const next = query ? `/search/?q=${encodeURIComponent(query)}` : '/search/';
+      if (`${location.pathname}${location.search}` !== next) {
+        history.replaceState(null, '', next);
+      }
+    };
+
+    const render = () => {
+      const query = currentQuery();
+      syncUrl(query);
+
+      if (!query) {
+        status.textContent = '输入关键词搜索资料、文章与译文';
+        results.innerHTML = '';
+        return;
+      }
+      if (failed) {
+        status.textContent = '搜索暂不可用';
+        results.innerHTML = '';
+        return;
+      }
+      if (loading || !items) {
+        status.textContent = '搜索中…';
+        results.innerHTML = skeletonHtml();
+        return;
+      }
+
+      const { items: matched, total, terms } = searchItems(items, query);
+      if (total === 0) {
+        status.textContent = `未找到与「${query}」相关的内容`;
+        results.innerHTML = '';
+        return;
+      }
+      status.textContent = `找到 ${total} 条结果`;
+      results.innerHTML = `<div class="search-page-list">${matched.map((item) => resultHtml(item, terms)).join('')}</div>`;
+    };
+
+    const ensureIndex = () => {
+      if (items || loading) {
+        render();
+        return;
+      }
+      loading = true;
+      failed = false;
+      render();
+      loadSearchIndex()
+        .then((data) => {
+          items = data;
+          loading = false;
+          render();
+        })
+        .catch((error) => {
+          console.error('[search] 索引加载失败', error);
+          loading = false;
+          failed = true;
+          render();
+        });
+    };
+
+    const runNow = () => {
+      window.clearTimeout(debounceTimer);
+      if (currentQuery()) ensureIndex();
+      else render();
+    };
+
+    input.addEventListener('input', () => {
+      window.clearTimeout(debounceTimer);
+      debounceTimer = window.setTimeout(runNow, 180);
+    });
+
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        runNow();
+      } else if (event.key === 'Escape' && input.value) {
+        event.preventDefault();
+        input.value = '';
+        runNow();
+      }
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      runNow();
+    });
+
+    const initial = new URLSearchParams(location.search).get('q') ?? '';
+    input.value = initial;
+    runNow();
+  }
+</script>

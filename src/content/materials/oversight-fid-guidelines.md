@@ -10,5 +10,6 @@ subcategory: "内务与投诉"
 materialType: original
 source: "LAPD"
 license: "LAPD 公开资料，版权归洛杉矶警察局所有"
-downloadUrl: "https://wwbpu.lanzoub.com/iUWVL4lclsna"
+pdf: "https://pub-03284b56b1b749ebbac92c6d79ba03aa.r2.dev/lapd/oversized/FID%20Guidelines.pdf"
+downloadUrl: "https://pub-03284b56b1b749ebbac92c6d79ba03aa.r2.dev/lapd/oversized/FID%20Guidelines.pdf"
 ---

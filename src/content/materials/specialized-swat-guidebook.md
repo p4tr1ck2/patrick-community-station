@@ -10,5 +10,6 @@ subcategory: "SWAT与Metro"
 materialType: original
 source: "LAPD"
 license: "LAPD 公开资料，版权归洛杉矶警察局所有"
-downloadUrl: "https://wwbpu.lanzoub.com/iSArD4lcmqne"
+pdf: "https://pub-03284b56b1b749ebbac92c6d79ba03aa.r2.dev/lapd/oversized/SWAT%20Guidebook_R.pdf"
+downloadUrl: "https://pub-03284b56b1b749ebbac92c6d79ba03aa.r2.dev/lapd/oversized/SWAT%20Guidebook_R.pdf"
 ---

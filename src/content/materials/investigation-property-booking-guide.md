@@ -10,5 +10,6 @@ subcategory: "证据与财物"
 materialType: original
 source: "LAPD"
 license: "LAPD 公开资料，版权归洛杉矶警察局所有"
-downloadUrl: "https://wwbpu.lanzoub.com/iFcyv4lcmplg"
+pdf: "https://pub-03284b56b1b749ebbac92c6d79ba03aa.r2.dev/lapd/oversized/LAPD%20Property%20Booking%20Guide.pdf"
+downloadUrl: "https://pub-03284b56b1b749ebbac92c6d79ba03aa.r2.dev/lapd/oversized/LAPD%20Property%20Booking%20Guide.pdf"
 ---

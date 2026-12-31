@@ -31,7 +31,7 @@ const { prev, next } = getNeighbors(posts, url);
 const section = getSection(data.section);
 const downloadName = `${data.title}.pdf`;
 const downloadHref = data.downloadUrl ?? data.pdf;
-const downloadIsExternal = Boolean(data.downloadUrl);
+const downloadIsExternal = Boolean(data.downloadUrl) || /^https?:\/\//.test(downloadHref ?? '');
 const downloadAttrs = downloadIsExternal
   ? { target: '_blank', rel: 'noopener noreferrer' }
   : { download: downloadName };
@@ -108,7 +108,8 @@ const downloadAttrs = downloadIsExternal
               <div class="doc-access-text">
                 <strong>PDF 文档</strong>
                 {data.pdfPages && <span>{data.pdfPages} 页</span>}
-                {!data.pdf && data.downloadUrl && <span>蓝奏云</span>}
+                {data.pdf && /^https?:\/\//.test(data.pdf) && <span>R2 存储</span>}
+                {!data.pdf && data.downloadUrl && <span>外部下载</span>}
               </div>
             </div>
             <div class="doc-access-actions">

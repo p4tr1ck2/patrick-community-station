@@ -5625,3 +5625,99 @@ button.profile-link:last-child {
     line-height: 1.55;
   }
 }
+
+/* ==========================================================================
+   Material detail: collapsed document access panel
+   ========================================================================== */
+.doc-access {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.doc-access-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.doc-access-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.doc-access-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.doc-access-text strong {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.doc-access-text span {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.doc-access-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.doc-access-actions .btn {
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.doc-access-actions .btn svg {
+  flex: none;
+}
+
+.reader-panel {
+  margin-top: 18px;
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+.reader-panel[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+  .doc-access {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .doc-access-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .doc-access-actions .btn {
+    justify-content: center;
+    padding-inline: 12px;
+  }
+}

@@ -113,4 +113,5 @@ collections:
       - { label: 版权说明, name: license, widget: string, required: false }
       - { label: 本地 PDF 路径, name: pdf, widget: string, required: false, hint: "可选，例如 /pdfs/materials/文件名.pdf" }
       - { label: PDF 页数, name: pdfPages, widget: number, value_type: int, required: false }
+      - { label: 外部下载链接, name: downloadUrl, widget: string, required: false, hint: "可选；填写后下载按钮指向该地址（如蓝奏云）" }
       - { label: 正文, name: body, widget: markdown, required: false }

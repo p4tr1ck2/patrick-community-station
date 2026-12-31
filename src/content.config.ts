@@ -82,6 +82,8 @@ const materials = defineCollection({
     author: z.string().optional(),
     /** 外部原文链接（可选） */
     externalUrl: z.url().optional(),
+    /** 外部下载链接（可选，例如蓝奏云；填写后下载按钮指向该地址） */
+    downloadUrl: z.url().optional(),
     /** 授权 / 版权说明（可选） */
     license: z.string().optional(),
     /** 可选的本地 PDF 路径（放在 public/pdfs/materials/ 下） */

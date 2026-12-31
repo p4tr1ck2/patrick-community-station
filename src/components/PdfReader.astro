@@ -8,10 +8,17 @@ interface Props {
   storageKey?: string;
   /** 下载时的文件名 */
   filename?: string;
+  /** 下载地址（默认使用 src；可指向外部网盘） */
+  downloadHref?: string;
+  /** 下载地址是否为外部链接 */
+  downloadExternal?: boolean;
 }
 
-const { src, title, storageKey = Astro.url.pathname, filename } = Astro.props;
+const { src, title, storageKey = Astro.url.pathname, filename, downloadHref, downloadExternal = false } = Astro.props;
 const downloadName = filename ?? src.split('/').pop() ?? 'document.pdf';
+const finalDownloadHref = downloadHref ?? src;
+const externalAttrs = downloadExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+const downloadAttrs = downloadExternal ? {} : { download: downloadName };
 ---
 
 <div
@@ -76,10 +83,11 @@ const downloadName = filename ?? src.split('/').pop() ?? 'document.pdf';
       <div class="tb-group">
         <a
           class="reader-btn"
-          href={src}
-          download={downloadName}
-          aria-label="下载 PDF"
-          title="下载 PDF"
+          href={finalDownloadHref}
+          download={downloadAttrs.download}
+          {...externalAttrs}
+          aria-label="下载文档"
+          title="下载文档"
         >
           <Icon name="download" size={18} />
         </a>
@@ -105,16 +113,11 @@ const downloadName = filename ?? src.split('/').pop() ?? 'document.pdf';
         <Icon name="file-pdf" size={36} />
         <strong>PDF 暂时无法在线预览</strong>
         <p data-role="error-message">可能是文件不存在、网络中断，或浏览器不支持该 PDF。</p>
-        <a class="btn btn-primary btn-sm" href={src} download={downloadName}>
+        <a class="btn btn-primary btn-sm" href={finalDownloadHref} download={downloadAttrs.download} {...externalAttrs}>
           <Icon name="download" size={15} />
-          下载 PDF
+          下载文档
         </a>
       </div>
     </div>
   </div>
 </div>
-
-<script>
-  import { initPdfReaders } from '../scripts/pdf-reader';
-  initPdfReaders();
-</script>

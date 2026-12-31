@@ -30,6 +30,11 @@ const posts = await getAllPosts();
 const { prev, next } = getNeighbors(posts, url);
 const section = getSection(data.section);
 const downloadName = `${data.title}.pdf`;
+const downloadHref = data.downloadUrl ?? data.pdf;
+const downloadIsExternal = Boolean(data.downloadUrl);
+const downloadAttrs = downloadIsExternal
+  ? { target: '_blank', rel: 'noopener noreferrer' }
+  : { download: downloadName };
 ---
 
 <BaseLayout title={data.title} description={data.summary || data.title} type="article" publishedTime={data.date}>
@@ -93,27 +98,62 @@ const downloadName = `${data.title}.pdf`;
     }
 
     {
-      data.pdf && (
+      downloadHref && (
         <>
-          <PdfReader src={data.pdf} title={data.title} storageKey={url} filename={data.pdf.split('/').pop() ?? 'document.pdf'} />
-          <div class="reader-actions">
-            <a class="btn btn-primary" href={data.pdf} download={downloadName}>
-              <Icon name="download" size={17} />
-              下载 PDF
-            </a>
-            {data.externalUrl && (
-              <a class="btn btn-outline" href={data.externalUrl} target="_blank" rel="noopener noreferrer">
-                <Icon name="external-link" size={16} />
-                访问原文
+          <section class="doc-access" data-doc-access>
+            <div class="doc-access-info">
+              <span class="doc-access-icon" aria-hidden="true">
+                <Icon name="file-pdf" size={24} />
+              </span>
+              <div class="doc-access-text">
+                <strong>PDF 文档</strong>
+                {data.pdfPages && <span>{data.pdfPages} 页</span>}
+              </div>
+            </div>
+            <div class="doc-access-actions">
+              {data.pdf && (
+                <button
+                  class="btn btn-primary"
+                  type="button"
+                  data-reader-open
+                  aria-expanded="false"
+                  aria-controls="reader-panel"
+                >
+                  <Icon name="book-open" size={17} />
+                  <span data-reader-label>在线阅读</span>
+                </button>
+              )}
+              <a class="btn btn-outline" href={downloadHref} {...downloadAttrs}>
+                <Icon name="download" size={17} />
+                下载文档
               </a>
-            )}
-          </div>
+              {data.externalUrl && (
+                <a class="btn btn-outline" href={data.externalUrl} target="_blank" rel="noopener noreferrer">
+                  <Icon name="external-link" size={16} />
+                  访问原文
+                </a>
+              )}
+            </div>
+          </section>
+
+          {data.pdf && (
+            <div class="reader-panel" id="reader-panel" data-reader-panel hidden>
+              <PdfReader
+                src={data.pdf}
+                title={data.title}
+                storageKey={url}
+                filename={data.pdf.split('/').pop() ?? 'document.pdf'}
+                downloadHref={downloadHref}
+                downloadExternal={downloadIsExternal}
+              />
+            </div>
+          )}
         </>
       )
     }
 
     {
-      !data.pdf && data.externalUrl && (
+      !downloadHref && data.externalUrl && (
         <div class="reader-actions">
           <a class="btn btn-primary" href={data.externalUrl} target="_blank" rel="noopener noreferrer">
             <Icon name="external-link" size={17} />
@@ -153,3 +193,30 @@ const downloadName = `${data.title}.pdf`;
     <Giscus />
   </div>
 </BaseLayout>
+
+<script>
+  import { initPdfReaders } from '../../scripts/pdf-reader';
+
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-reader-open]');
+  const panel = document.querySelector<HTMLElement>('[data-reader-panel]');
+  if (openBtn && panel) {
+    const label = openBtn.querySelector<HTMLElement>('[data-reader-label]');
+    const setOpen = (open: boolean, scroll: boolean) => {
+      panel.hidden = !open;
+      openBtn.setAttribute('aria-expanded', String(open));
+      if (label) label.textContent = open ? '收起阅读' : '在线阅读';
+      if (open) {
+        initPdfReaders();
+        if (scroll) {
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        }
+      }
+    };
+    openBtn.addEventListener('click', () => {
+      const willOpen = Boolean(panel.hidden);
+      setOpen(willOpen, willOpen);
+    });
+    if (/[#&?]page=\d+/.test(window.location.hash)) setOpen(true, false);
+  }
+</script>

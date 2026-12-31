@@ -1,6 +1,7 @@
 ---
 title: "LAPD IAC 搜查令执行程序指南"
 date: 2020-01-01
+added: "2026-12-31T16:10:11+08:00"
 summary: ""
 tags: ["执法行动","逮捕、搜查与令状"]
 draft: false

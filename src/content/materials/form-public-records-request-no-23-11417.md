@@ -1,6 +1,7 @@
 ---
 title: "LAPD 表格 Public Records Request No. 23-11417"
 date: 2022-01-01
+added: "2026-12-31T16:10:11+08:00"
 summary: ""
 tags: ["表格与数据","表格","其他表格"]
 draft: false

@@ -21,8 +21,11 @@ const { posts, reveal = false } = Astro.props;
         data-reveal={reveal ? '' : undefined}
         style={reveal ? `--reveal-delay: ${Math.min(index, 6) * 60}ms` : undefined}
       >
-        <time class="post-date" datetime={post.date.toISOString()}>
-          {formatDateShort(post.date)}
+        <time
+          class="post-date"
+          datetime={(post.kind === 'material' && post.added ? post.added : post.date).toISOString()}
+        >
+          {formatDateShort(post.kind === 'material' && post.added ? post.added : post.date)}
         </time>
 
         <div class="post-kind">

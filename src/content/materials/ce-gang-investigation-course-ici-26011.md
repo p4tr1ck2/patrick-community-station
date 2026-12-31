@@ -1,6 +1,7 @@
 ---
 title: "帮派调查课程 ICI 26011"
 date: 2020-04-01
+added: "2026-12-31T16:10:11+08:00"
 summary: ""
 tags: ["训练与教育","继续教育","POST 课程"]
 draft: false

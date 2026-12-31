@@ -1,6 +1,7 @@
 ---
 title: "SA07 S28 LD35 枪械训练第28课：霰弹枪BEEFSS训练"
 date: 2019-01-01
+added: "2026-12-31T16:10:11+08:00"
 summary: ""
 tags: ["训练与教育","警校课程","SA07 枪械"]
 draft: false

@@ -1,6 +1,7 @@
 ---
 title: "EV02 S14 LD18 UOF 报告分类 FID"
 date: 2019-01-01
+added: "2026-12-31T16:10:11+08:00"
 summary: ""
 tags: ["训练与教育","警校课程","EV02 武力选项（战术）"]
 draft: false

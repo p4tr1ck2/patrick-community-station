@@ -1,6 +1,7 @@
 ---
 title: "EV02 S31 LD33 ARCON 冲击武器情景演练"
 date: 2019-01-01
+added: "2026-12-31T16:10:11+08:00"
 summary: ""
 tags: ["训练与教育","警校课程","EV02 武力选项（ARCON）"]
 draft: false

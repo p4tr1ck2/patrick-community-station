@@ -1,6 +1,7 @@
 ---
 title: "摄入麻醉品 LII 2023年11月14日"
 date: 2023-11-01
+added: "2026-12-31T15:43:52+08:00"
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]
 draft: false

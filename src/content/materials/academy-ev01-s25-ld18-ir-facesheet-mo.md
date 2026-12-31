@@ -1,6 +1,7 @@
 ---
 title: "EV01 S25 LD18 IR 信息表 MO"
 date: 2019-01-01
+added: "2026-12-31T16:10:11+08:00"
 summary: ""
 tags: ["训练与教育","警校课程","EV01 警务科学"]
 draft: false

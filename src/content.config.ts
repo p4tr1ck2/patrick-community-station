@@ -51,6 +51,7 @@ const materials = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
+    added: z.coerce.date().optional(),
     updated: z.coerce.date().optional(),
     summary: z.string().default(''),
     tags: z.array(z.string()).default([]),

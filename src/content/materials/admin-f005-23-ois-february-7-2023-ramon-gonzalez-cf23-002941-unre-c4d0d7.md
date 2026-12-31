@@ -1,6 +1,7 @@
 ---
 title: "F005-23 涉及警员的枪击事件 2023年2月7日 Ramon Gonzalez - CF23-002941 不合理武力"
 date: 2023-02-07
+added: "2026-12-31T16:10:11+08:00"
 summary: ""
 tags: ["监督与投诉","内务与投诉"]
 draft: false

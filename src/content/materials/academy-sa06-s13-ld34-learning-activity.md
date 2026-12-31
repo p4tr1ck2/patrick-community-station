@@ -1,6 +1,7 @@
 ---
 title: "SA06 S13 LD34 学习活动"
 date: 2019-01-01
+added: "2026-12-31T16:10:11+08:00"
 summary: ""
 tags: ["训练与教育","警校课程","SA06 急救"]
 draft: false

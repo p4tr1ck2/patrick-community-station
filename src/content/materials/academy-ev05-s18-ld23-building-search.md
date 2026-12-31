@@ -1,6 +1,7 @@
 ---
 title: "EV05 S18 LD23 建筑搜查"
 date: 2019-01-01
+added: "2026-12-31T16:10:11+08:00"
 summary: ""
 tags: ["训练与教育","警校课程","EV05 财产犯罪"]
 draft: false

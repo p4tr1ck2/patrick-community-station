@@ -1,6 +1,7 @@
 ---
 title: "MACTAC 小队队长 20156"
 date: 2020-04-01
+added: "2026-12-31T16:10:11+08:00"
 summary: ""
 tags: ["训练与教育","继续教育","POST 课程"]
 draft: false

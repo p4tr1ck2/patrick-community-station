@@ -1,6 +1,7 @@
 ---
 title: "噪音执法 2021年6月"
 date: 2021-06-01
+added: "2026-12-31T15:43:52+08:00"
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]
 draft: false

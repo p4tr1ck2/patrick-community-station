@@ -43,7 +43,12 @@ const categories = [...catMap.entries()]
     const groups = [...subMap.entries()]
       .map(([subName, list]) => ({
         name: subName,
-        items: list.sort((a, b) => a.title.localeCompare(b.title, 'zh-Hans-CN', { numeric: true })),
+        items: list.sort(
+          (a, b) =>
+            (b.added?.getTime() ?? b.date.getTime()) - (a.added?.getTime() ?? a.date.getTime()) ||
+            b.date.getTime() - a.date.getTime() ||
+            a.title.localeCompare(b.title, 'zh-Hans-CN', { numeric: true }),
+        ),
       }))
       .sort((a, b) => {
         const ia = order.indexOf(a.name);
@@ -75,16 +80,23 @@ categories.splice(0, categories.length, ...sortCategories(section.slug, categori
     {
       categories.length > 0 ? (
         <>
-          {categories.length > 1 && (
-            <nav class="library-toc" aria-label="分类目录">
-              {categories.map((cat, index) => (
-                <a href={`#cat-${index + 1}`}>
-                  {cat.name}
-                  <span>{cat.count}</span>
-                </a>
-              ))}
-            </nav>
-          )}
+          <div class="library-controls">
+            {categories.length > 1 && (
+              <nav class="library-toc" aria-label="分类目录">
+                {categories.map((cat, index) => (
+                  <a href={`#cat-${index + 1}`}>
+                    {cat.name}
+                    <span>{cat.count}</span>
+                  </a>
+                ))}
+              </nav>
+            )}
+            <div class="library-sort" role="group" aria-label="排序方式">
+              <button type="button" data-sort-mode="added" aria-pressed="true">最新收录</button>
+              <button type="button" data-sort-mode="date" aria-pressed="false">文档日期</button>
+              <button type="button" data-sort-mode="title" aria-pressed="false">标题</button>
+            </div>
+          </div>
 
           {categories.map((cat, catIndex) => (
             <section class="library-cat" id={`cat-${catIndex + 1}`}>
@@ -103,7 +115,13 @@ categories.splice(0, categories.length, ...sortCategories(section.slug, categori
                   )}
                   <div class="library-items">
                     {group.items.map((item) => (
-                      <a class="library-item" href={item.url}>
+                      <a
+                        class="library-item"
+                        href={item.url}
+                        data-title={item.title}
+                        data-added={(item.added ?? item.date).toISOString()}
+                        data-date={item.date.toISOString()}
+                      >
                         <span class="library-item-title">{item.title}</span>
                         <span class="library-item-meta" aria-hidden="true">
                           <Icon name="arrow-right" size={16} />
@@ -129,3 +147,51 @@ categories.splice(0, categories.length, ...sortCategories(section.slug, categori
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-sort-mode]'));
+  const lists = Array.from(document.querySelectorAll<HTMLElement>('.library-items'));
+  if (buttons.length > 0 && lists.length > 0) {
+    const apply = (mode: string) => {
+      for (const list of lists) {
+        const items = Array.from(list.children) as HTMLElement[];
+        items.sort((a, b) => {
+          const at = a.dataset.title ?? '';
+          const bt = b.dataset.title ?? '';
+          const byTitle = () => at.localeCompare(bt, 'zh-Hans-CN', { numeric: true });
+          if (mode === 'title') return byTitle();
+          if (mode === 'date') return (b.dataset.date ?? '').localeCompare(a.dataset.date ?? '') || byTitle();
+          return (
+            (b.dataset.added ?? '').localeCompare(a.dataset.added ?? '') ||
+            (b.dataset.date ?? '').localeCompare(a.dataset.date ?? '') ||
+            byTitle()
+          );
+        });
+        for (const item of items) list.appendChild(item);
+      }
+      for (const btn of buttons) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.sortMode === mode));
+      }
+    };
+
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.sortMode ?? 'added';
+        apply(mode);
+        try {
+          localStorage.setItem('pcs-library-sort', mode);
+        } catch {
+          /* ignore */
+        }
+      });
+    }
+
+    let saved = 'added';
+    try {
+      saved = localStorage.getItem('pcs-library-sort') ?? 'added';
+    } catch {
+      /* ignore */
+    }
+    if (saved !== 'added' && buttons.some((btn) => btn.dataset.sortMode === saved)) apply(saved);
+  }
+</script>

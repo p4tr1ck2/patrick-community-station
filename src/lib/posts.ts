@@ -10,6 +10,8 @@ export interface PostItem {
   id: string;
   title: string;
   date: Date;
+  /** 收录到站点的日期（资料类可用，用于“最新收录”排序） */
+  added?: Date;
   updated?: Date;
   summary: string;
   tags: string[];
@@ -77,6 +79,7 @@ function toMaterial(entry: MaterialEntry): PostItem {
     id: entry.id,
     title: entry.data.title,
     date: entry.data.date,
+    added: entry.data.added,
     updated: entry.data.updated,
     summary: entry.data.summary,
     tags: entry.data.tags,
@@ -95,9 +98,22 @@ function toMaterial(entry: MaterialEntry): PostItem {
   };
 }
 
+/** 列表排序时间：优先使用收录时间，其次文档日期 */
+export function sortTime(post: PostItem): number {
+  return (post.added ?? post.date).getTime();
+}
+
+function compareByAdded(a: PostItem, b: PostItem): number {
+  return (
+    sortTime(b) - sortTime(a) ||
+    b.date.getTime() - a.date.getTime() ||
+    a.title.localeCompare(b.title, 'zh-Hans-CN', { numeric: true })
+  );
+}
+
 export async function getMaterials(): Promise<PostItem[]> {
   const entries = await getCollection('materials', ({ data }) => isPublished(data));
-  return entries.map(toMaterial).sort((a, b) => b.date.getTime() - a.date.getTime());
+  return entries.map(toMaterial).sort(compareByAdded);
 }
 
 export async function getNotes(): Promise<PostItem[]> {
@@ -110,10 +126,10 @@ export async function getTranslations(): Promise<PostItem[]> {
   return entries.map(toTranslation).sort((a, b) => b.date.getTime() - a.date.getTime());
 }
 
-/** 所有已发布内容，按日期倒序 */
+/** 所有已发布内容，按收录时间 / 日期倒序 */
 export async function getAllPosts(): Promise<PostItem[]> {
   const [notes, translations, materials] = await Promise.all([getNotes(), getTranslations(), getMaterials()]);
-  return [...notes, ...translations, ...materials].sort((a, b) => b.date.getTime() - a.date.getTime());
+  return [...notes, ...translations, ...materials].sort(compareByAdded);
 }
 
 export function estimateReadingMinutes(markdown: string): number {

@@ -1,6 +1,7 @@
 ---
 title: "EV10 S23 LD28 酒驾（D.U.I.）紧急响应"
 date: 2019-01-01
+added: "2026-12-31T16:10:11+08:00"
 summary: ""
 tags: ["训练与教育","警校课程","EV10 生活质量"]
 draft: false

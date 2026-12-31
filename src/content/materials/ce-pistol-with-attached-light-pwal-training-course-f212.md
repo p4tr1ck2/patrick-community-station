@@ -1,6 +1,7 @@
 ---
 title: "带附加照明手枪 (PWAL) 培训课程 F212"
 date: 2020-04-01
+added: "2026-12-31T16:10:11+08:00"
 summary: ""
 tags: ["训练与教育","继续教育","LAPD 课程"]
 draft: false

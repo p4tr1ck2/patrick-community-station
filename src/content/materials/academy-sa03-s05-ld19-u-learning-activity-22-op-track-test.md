@@ -1,6 +1,7 @@
 ---
 title: "SA03 S05 LD19 U. 学习活动22-OP赛道测试"
 date: 2019-01-01
+added: "2026-12-31T16:10:11+08:00"
 summary: ""
 tags: ["训练与教育","警校课程","SA03 紧急驾驶（EVOC）"]
 draft: false

@@ -1,6 +1,7 @@
 ---
 title: "LAPD 部门手册 2024 Q3 · 执法道德准则"
 date: 2024-09-30
+added: "2026-12-31T14:16:20+08:00"
 summary: "执法人员道德准则（Law Enforcement Code of Ethics）。"
 tags: ["部门手册", "2024 Q3"]
 draft: false

@@ -77,12 +77,22 @@ const downloadAttrs = downloadIsExternal
             <span>日期</span>
             <strong><time datetime={data.date.toISOString()}>{formatDateShort(data.date)}</time></strong>
           </div>
+          {data.added && (
+            <div class="article-meta-row">
+              <span>收录</span>
+              <strong><time datetime={data.added.toISOString()}>{formatDateShort(data.added)}</time></strong>
+            </div>
+          )}
           {data.source && (
             <div class="article-meta-row">
               <span>来源</span>
               <strong>{data.source}</strong>
             </div>
           )}
+          <div class="article-meta-row">
+            <span>阅读</span>
+            <strong data-view-count>—</strong>
+          </div>
         </aside>
       </div>
     </header>
@@ -220,5 +230,39 @@ const downloadAttrs = downloadIsExternal
       setOpen(willOpen, willOpen);
     });
     if (/[#&?]page=\d+/.test(window.location.hash)) setOpen(true, false);
+  }
+
+  const viewCount = document.querySelector<HTMLElement>('[data-view-count]');
+  if (viewCount) {
+    const viewKey = `pcs-viewed:${location.pathname}`;
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(viewKey) === '1';
+    } catch {
+      /* ignore */
+    }
+    const loadViews = async () => {
+      try {
+        const response = await fetch(`/api/views?path=${encodeURIComponent(location.pathname)}`, {
+          method: seen ? 'GET' : 'POST',
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) return;
+        const data = (await response.json()) as { count?: number };
+        if (typeof data.count !== 'number') return;
+        viewCount.textContent = data.count.toLocaleString('zh-CN');
+        if (!seen) {
+          seen = true;
+          try {
+            sessionStorage.setItem(viewKey, '1');
+          } catch {
+            /* ignore */
+          }
+        }
+      } catch {
+        /* ignore */
+      }
+    };
+    void loadViews();
   }
 </script>

@@ -1,6 +1,7 @@
 ---
 title: "枪支选择 2020年4月"
 date: 2020-04-01
+added: "2026-12-31T15:43:52+08:00"
 summary: ""
 tags: ["训练与教育","FTSU","训练简报"]
 draft: false

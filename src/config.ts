@@ -13,9 +13,14 @@ export const SITE = {
   author: '张晓',
   /** 账号 ID（仅在需要时使用） */
   handle: 'p4tr1ck',
-  email: '',
+  email: 'p4tr1ck@foxmail.com',
   /** GitHub 主页 */
   github: 'https://github.com/p4tr1ck2',
+  /** Bilibili 主页与昵称 */
+  bilibili: 'https://space.bilibili.com/415453587',
+  bilibiliName: 'p4tr1ck-',
+  /** QQ 交流群 */
+  qqGroup: '606956408',
   /** Giscus 评论（基于该仓库的 GitHub Discussions） */
   giscus: {
     repo: 'p4tr1ck2/patrick-community-station',

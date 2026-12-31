@@ -28,24 +28,27 @@ import { SITE } from '../config';
             {SITE.author && <h2 class="profile-name">{SITE.author}</h2>}
             {SITE.handle && <p class="profile-role">@{SITE.handle}</p>}
           </div>
-          {
-            (SITE.email || SITE.github) && (
-              <div class="profile-links">
-                {SITE.email && (
-                  <a class="profile-link" href={`mailto:${SITE.email}`}>
-                    <Icon name="mail" size={16} />
-                    <span>{SITE.email}</span>
-                  </a>
-                )}
-                {SITE.github && (
-                  <a class="profile-link" href={SITE.github} target="_blank" rel="noopener noreferrer">
-                    <Icon name="link" size={16} />
-                    <span>GitHub</span>
-                  </a>
-                )}
-              </div>
-            )
-          }
+          <p class="profile-bio">译者与写作者</p>
+          <div class="profile-links">
+            {SITE.bilibili && (
+              <a class="profile-link profile-link-bilibili" href={SITE.bilibili} target="_blank" rel="noopener noreferrer">
+                <Icon name="bilibili" size={17} />
+                <span>Bilibili · {SITE.bilibiliName}</span>
+              </a>
+            )}
+            {SITE.email && (
+              <a class="profile-link" href={`mailto:${SITE.email}`}>
+                <Icon name="mail" size={17} />
+                <span>{SITE.email}</span>
+              </a>
+            )}
+            {SITE.qqGroup && (
+              <button class="profile-link" type="button" data-copy={SITE.qqGroup} title="点击复制 QQ 群号">
+                <Icon name="users" size={17} />
+                <span data-copy-label>QQ 群 · {SITE.qqGroup}</span>
+              </button>
+            )}
+          </div>
         </div>
       </aside>
 
@@ -53,7 +56,62 @@ import { SITE } from '../config';
         <div class="about-brand">
           <img src="/logos/lockup-navy.png" alt={SITE.name} width="360" height="334" loading="lazy" />
         </div>
+
+        <section>
+          <h2>个人简介</h2>
+          <p>
+            张晓（@p4tr1ck），译者与写作者。在这里发布自己写的文章、翻译与整理的资料，也会转载其他人的资料；部分内容会同步发布在 Bilibili。
+          </p>
+        </section>
+
+        <section>
+          <h2>翻译与资料</h2>
+          <p>
+            主要翻译与整理公开资料，也会发布自己收集的资料和转载内容，不限定具体主题。部分内容会在 <a href={SITE.bilibili} target="_blank" rel="noopener noreferrer">Bilibili</a> 以视频形式发布。
+          </p>
+        </section>
+
+        <section>
+          <h2>本站说明</h2>
+          <p>
+            本站是资料、知识分享与交流站点，会发布个人原创内容、收集整理的资料以及转载内容。站内包含 LAPD 部门手册、训练资料与译文等，可按分区浏览并在线阅读 PDF；部分内容同步发布在 Bilibili。
+          </p>
+        </section>
+
+        <section>
+          <h2>版权与使用说明</h2>
+          <p>
+            LAPD 资料及译文原文版权归原作者及洛杉矶警察局所有。
+          </p>
+          <p>
+            本站原创内容采用
+            <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 3.0 中国大陆协议</a>许可，转载请注明出处并保留原文链接。
+          </p>
+        </section>
       </div>
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    let timer: number | undefined;
+    btn.addEventListener('click', async () => {
+      const value = btn.dataset.copy ?? '';
+      const label = btn.querySelector<HTMLElement>('[data-copy-label]');
+      const original = label?.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(value);
+        if (label) {
+          label.textContent = '已复制';
+          window.clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            label.textContent = original;
+          }, 1400);
+        }
+      } catch {
+        /* 无法访问剪贴板时忽略 */
+      }
+    });
+  });
+</script>

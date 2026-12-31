@@ -1,0 +1,14 @@
+---
+title: "EPMD 删节手册"
+date: 2020-01-01
+summary: ""
+tags: ["监督与投诉","内务与投诉"]
+draft: false
+section: "oversight-complaints"
+category: "内务与投诉"
+subcategory: "内务与投诉"
+materialType: original
+source: "LAPD"
+license: "LAPD 公开资料，版权归洛杉矶警察局所有"
+pdf: "/pdfs/materials/division-epmd-redacted-manual-pdf.pdf"
+---

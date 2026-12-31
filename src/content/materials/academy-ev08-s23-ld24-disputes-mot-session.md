@@ -1,0 +1,14 @@
+---
+title: "EV08 S23 LD24 争议-MOT 会议"
+date: 2019-01-01
+summary: ""
+tags: ["训练与教育","警校课程","EV08 家庭暴力"]
+draft: false
+section: "training-education"
+category: "警校课程"
+subcategory: "EV08 家庭暴力"
+materialType: original
+source: "LAPD"
+license: "LAPD 公开资料，版权归洛杉矶警察局所有"
+pdf: "/pdfs/materials/academy-ev08-s23-ld24-disputes-mot-session.pdf"
+---

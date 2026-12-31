@@ -1,0 +1,14 @@
+---
+title: "D.R.E. 课堂课程 1850-22160"
+date: 2020-04-01
+summary: ""
+tags: ["训练与教育","继续教育","POST 课程"]
+draft: false
+section: "training-education"
+category: "继续教育"
+subcategory: "POST 课程"
+materialType: original
+source: "LAPD"
+license: "LAPD 公开资料，版权归洛杉矶警察局所有"
+pdf: "/pdfs/materials/ce-d-r-e-classroom-course-1850-22160.pdf"
+---

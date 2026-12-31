@@ -1,0 +1,14 @@
+---
+title: "LAFD无线电频率表"
+date: 2020-01-01
+summary: ""
+tags: ["专业单位","通信与无线电"]
+draft: false
+section: "specialized-units"
+category: "通信与无线电"
+subcategory: "通信与无线电"
+materialType: original
+source: "LAFD"
+license: "公开资料，版权归原作者所有"
+pdf: "/pdfs/materials/radio-lafd.pdf"
+---

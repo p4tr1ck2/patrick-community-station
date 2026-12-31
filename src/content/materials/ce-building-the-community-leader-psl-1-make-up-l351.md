@@ -1,0 +1,14 @@
+---
+title: "社区领袖 PSL 1 补考 L351"
+date: 2020-04-01
+summary: ""
+tags: ["训练与教育","继续教育","LAPD 课程"]
+draft: false
+section: "training-education"
+category: "继续教育"
+subcategory: "LAPD 课程"
+materialType: original
+source: "LAPD"
+license: "LAPD 公开资料，版权归洛杉矶警察局所有"
+pdf: "/pdfs/materials/ce-building-the-community-leader-psl-1-make-up-l351.pdf"
+---

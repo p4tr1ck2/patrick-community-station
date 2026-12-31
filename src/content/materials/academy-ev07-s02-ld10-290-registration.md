@@ -1,0 +1,14 @@
+---
+title: "EV07 S02 LD10 290 登记"
+date: 2019-01-01
+summary: ""
+tags: ["训练与教育","警校课程","EV07 性侵"]
+draft: false
+section: "training-education"
+category: "警校课程"
+subcategory: "EV07 性侵"
+materialType: original
+source: "LAPD"
+license: "LAPD 公开资料，版权归洛杉矶警察局所有"
+pdf: "/pdfs/materials/academy-ev07-s02-ld10-290-registration.pdf"
+---

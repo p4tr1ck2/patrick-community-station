@@ -1,0 +1,14 @@
+---
+title: "LAPD IAC 搜查令执行程序指南"
+date: 2020-01-01
+summary: ""
+tags: ["执法行动","逮捕、搜查与令状"]
+draft: false
+section: "law-enforcement"
+category: "逮捕、搜查与令状"
+subcategory: "逮捕、搜查与令状"
+materialType: original
+source: "LAPD"
+license: "LAPD 公开资料，版权归洛杉矶警察局所有"
+pdf: "/pdfs/materials/lineup-lapd-iac-search-warrant-service-procedures-guide.pdf"
+---

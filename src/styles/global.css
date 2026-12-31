@@ -5572,3 +5572,56 @@ button.profile-link:last-child {
     width: min(340px, 86%);
   }
 }
+
+/* ==========================================================================
+   Home hero motto quote
+   ========================================================================== */
+.hero-motto {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 920px;
+  margin: 0 0 24px;
+  padding: 22px 28px 24px 26px;
+  background: var(--surface-2);
+}
+
+.hero-motto-mark {
+  flex: none;
+  margin-top: -8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.hero-motto blockquote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.12rem, 1.8vw, 1.38rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+
+@media (max-width: 720px) {
+  .hero-motto {
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 18px 18px 20px 16px;
+  }
+
+  .hero-motto-mark {
+    margin-top: -5px;
+    font-size: 46px;
+  }
+
+  .hero-motto blockquote {
+    font-size: 1.06rem;
+    line-height: 1.55;
+  }
+}

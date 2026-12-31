@@ -1,0 +1,14 @@
+---
+title: "加州AB 481装备使用政策与2022装备报告（BPC 22-136）"
+date: 2020-01-01
+summary: ""
+tags: ["行政与组织","行政制度"]
+draft: false
+section: "admin-organization"
+category: "行政制度"
+subcategory: "行政制度"
+materialType: original
+source: "LAPD"
+license: "LAPD 公开资料，版权归洛杉矶警察局所有"
+pdf: "/pdfs/materials/admin-bpc-22-136.pdf"
+---

@@ -1,0 +1,14 @@
+---
+title: "太平洋分局地图与报告区"
+date: 2020-01-01
+summary: ""
+tags: ["表格与数据","地图与数据"]
+draft: false
+section: "forms-data"
+category: "地图与数据"
+subcategory: "地图与数据"
+materialType: original
+source: "LAPD"
+license: "LAPD 公开资料，版权归洛杉矶警察局所有"
+pdf: "/pdfs/materials/report-pac11x17.pdf"
+---

@@ -89,6 +89,13 @@ collections:
         options:
           - { label: 部门手册, value: department-manual }
           - { label: 训练与教育, value: training-education }
+          - { label: 执法行动, value: law-enforcement }
+          - { label: 调查与司法, value: investigation-justice }
+          - { label: 监督与投诉, value: oversight-complaints }
+          - { label: 专业单位, value: specialized-units }
+          - { label: 行政与组织, value: admin-organization }
+          - { label: 表格与数据, value: forms-data }
+          - { label: 参考与翻译, value: reference-translation }
           - { label: 参考资料, value: references }
       - { label: 二级分类, name: category, widget: string, required: false, hint: "例如 2024 Q3、FTSU" }
       - { label: 三级分类, name: subcategory, widget: string, required: false, hint: "例如 分卷全文、季度更新、战术概念" }

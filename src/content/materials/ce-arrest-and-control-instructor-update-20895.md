@@ -1,0 +1,14 @@
+---
+title: "逮捕与控制教官更新 20895"
+date: 2020-04-01
+summary: ""
+tags: ["训练与教育","继续教育","POST 课程"]
+draft: false
+section: "training-education"
+category: "继续教育"
+subcategory: "POST 课程"
+materialType: original
+source: "LAPD"
+license: "LAPD 公开资料，版权归洛杉矶警察局所有"
+pdf: "/pdfs/materials/ce-arrest-and-control-instructor-update-20895.pdf"
+---

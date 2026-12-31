@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Icon from '../../../components/Icon.astro';
 import { getMaterials, type PostItem } from '../../../lib/posts';
-import { LIBRARY_SECTIONS } from '../../../data/library';
+import { LIBRARY_SECTIONS, sortCategories } from '../../../data/library';
 
 export async function getStaticPaths() {
   const materials = await getMaterials();
@@ -24,7 +24,7 @@ const { section, items } = Astro.props;
 
 const SUB_ORDER: Record<string, string[]> = {
   'department-manual': ['分卷全文', '季度更新', '索引与准则'],
-  'training-education': ['班前点名培训', '战术概念', '战术指令', '训练简报', '手册指南'],
+  'training-education': ['班前点名培训', '战术指令', '战术概念', '训练简报', '手册指南', '旧版存档'],
 };
 
 const catMap = new Map<string, Map<string, PostItem[]>>();
@@ -52,8 +52,8 @@ const categories = [...catMap.entries()]
         return a.name.localeCompare(b.name, 'zh-Hans-CN');
       });
     return { name, count: [...subMap.values()].reduce((sum, l) => sum + l.length, 0), groups };
-  })
-  .sort((a, b) => b.name.localeCompare(a.name, 'zh-Hans-CN'));
+  });
+categories.splice(0, categories.length, ...sortCategories(section.slug, categories));
 ---
 
 <BaseLayout title={`${section.name} · 资料库`} description={section.name}>
@@ -95,10 +95,12 @@ const categories = [...catMap.entries()]
 
               {cat.groups.map((group) => (
                 <div class="library-group">
-                  <h3 class="library-group-title">
-                    <span>{group.name}</span>
-                    <span class="library-group-count">{group.items.length}</span>
-                  </h3>
+                  {!(cat.groups.length === 1 && group.name === cat.name) && (
+                    <h3 class="library-group-title">
+                      <span>{group.name}</span>
+                      <span class="library-group-count">{group.items.length}</span>
+                    </h3>
+                  )}
                   <div class="library-items">
                     {group.items.map((item) => (
                       <a class="library-item" href={item.url}>

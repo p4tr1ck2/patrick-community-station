@@ -1,0 +1,14 @@
+---
+title: "OCOP AO20 逃犯逮捕令登记…… 2019年12月3日"
+date: 2019-12-03
+summary: ""
+tags: ["执法行动","逮捕、搜查与令状"]
+draft: false
+section: "law-enforcement"
+category: "逮捕、搜查与令状"
+subcategory: "逮捕、搜查与令状"
+materialType: original
+source: "LAPD"
+license: "LAPD 公开资料，版权归洛杉矶警察局所有"
+pdf: "/pdfs/materials/lineup-ocop-ao20-fugitive-warrant-bookings-dec-3-2019.pdf"
+---

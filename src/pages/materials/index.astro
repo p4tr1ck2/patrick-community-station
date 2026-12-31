@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import { getMaterials } from '../../lib/posts';
-import { LIBRARY_SECTIONS, sectionUrl } from '../../data/library';
+import { LIBRARY_SECTIONS, sectionUrl, sortCategories } from '../../data/library';
 
 const materials = await getMaterials();
 
@@ -13,9 +13,10 @@ const sections = LIBRARY_SECTIONS.map((section) => {
     const name = item.category || '未分类';
     catMap.set(name, (catMap.get(name) ?? 0) + 1);
   }
-  const categories = [...catMap.entries()]
-    .map(([name, count]) => ({ name, count }))
-    .sort((a, b) => b.name.localeCompare(a.name, 'zh-Hans-CN'));
+  const categories = sortCategories(
+    section.slug,
+    [...catMap.entries()].map(([name, count]) => ({ name, count })),
+  );
   return { ...section, count: items.length, categories };
 }).filter((section) => section.count > 0);
 ---

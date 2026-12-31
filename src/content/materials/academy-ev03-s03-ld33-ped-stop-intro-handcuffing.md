@@ -1,0 +1,14 @@
+---
+title: "EV03 S03 LD33 拦停与上手铐入门"
+date: 2019-01-01
+summary: ""
+tags: ["训练与教育","警校课程","EV03 徒步拦截"]
+draft: false
+section: "training-education"
+category: "警校课程"
+subcategory: "EV03 徒步拦截"
+materialType: original
+source: "LAPD"
+license: "LAPD 公开资料，版权归洛杉矶警察局所有"
+pdf: "/pdfs/materials/academy-ev03-s03-ld33-ped-stop-intro-handcuffing.pdf"
+---

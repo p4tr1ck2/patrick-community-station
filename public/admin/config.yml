@@ -4,6 +4,8 @@ backend:
   name: github
   repo: p4tr1ck2/patrick-community-station
   branch: main
+  # 未部署 OAuth 代理（Sveltia CMS Authenticator）时只启用访问令牌登录
+  auth_methods: [token]
 
 media_folder: public/images
 public_folder: /images

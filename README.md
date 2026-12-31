@@ -274,7 +274,8 @@ personal-blog/
 ## 在线编辑（Sveltia CMS）
 
 - 后台地址：`https://你的域名/admin/`（本地 `http://localhost:4321/admin/`）
-- 登录方式：在登录页点击 **Sign In with Token**，用 GitHub 账号生成 Personal Access Token（classic 勾选 `repo`；fine-grained 给本仓库 Contents 读写权限）粘贴登录。Token 只保存在浏览器本地。
+- 登录方式：配置为**仅访问令牌登录**（未部署 OAuth 代理时，Sveltia 默认的「使用 GitHub 登录」会走 Netlify OAuth 并 404）。在登录页点击「使用访问令牌登录」，用 GitHub 账号生成 Personal Access Token（classic 勾选 `repo`；fine-grained 给本仓库 Contents 读写权限）粘贴登录。Token 只保存在浏览器本地。
+- 如需真正的 GitHub OAuth 一键登录：按 Sveltia 文档注册 GitHub App 并部署 Sveltia CMS Authenticator 到 Cloudflare Workers，然后在 `backend` 填 `base_url` 并去掉 `auth_methods: [token]`。
 - 登录后可表单化编辑 `笔记`、`译文`、`资料` 三类内容，图片上传到 `public/images/`；保存会直接提交到仓库 `main` 分支。
 - 译文/资料的 PDF 请放到 `public/pdfs/translations/`（或 `public/pdfs/materials/`），在表单里填 `/pdfs/...` 路径；也可以把 PDF 上传到媒体库后在 `pdf` 字段填 `/images/文件名.pdf`。
 - 配置文件：`public/admin/config.yml`；新增字段时需同步更新 `src/content.config.ts` 与 `public/admin/config.yml`。

@@ -86,8 +86,8 @@ const materials = defineCollection({
     downloadUrl: z.url().optional(),
     /** 授权 / 版权说明（可选） */
     license: z.string().optional(),
-    /** 可选的本地 PDF 路径（放在 public/pdfs/materials/ 下） */
-    pdf: z.string().regex(/^\/.*\.pdf$/i, 'pdf 必须是以 / 开头的 .pdf 路径').optional(),
+    /** 可选的 PDF 路径：public/pdfs/materials/ 下的本地路径，或外部 PDF 地址（如 R2） */
+    pdf: z.string().regex(/^(\/|https?:\/\/).+\.pdf$/i, 'pdf 必须是以 / 开头或 https:// 开头的 .pdf 地址').optional(),
     pdfPages: z.number().int().positive().optional(),
   }),
 });

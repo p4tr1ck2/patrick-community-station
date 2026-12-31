@@ -1,5 +1,5 @@
 ---
-title: "DP 10 Typhus Final"
+title: "部署期（DP）10：伤寒（Typhus）"
 date: 2019-01-01
 summary: ""
 tags: ["训练与教育","FTSU","班前点名培训"]

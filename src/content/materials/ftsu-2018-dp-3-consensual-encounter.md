@@ -1,5 +1,5 @@
 ---
-title: "DP 3 Consensual Encounter"
+title: "部署期（DP）3：合意接触"
 date: 2018-01-01
 summary: ""
 tags: ["训练与教育","FTSU","班前点名培训"]

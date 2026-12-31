@@ -1,5 +1,5 @@
 ---
-title: "DP 12 SS-Pat Down Searches"
+title: "部署期（DP）12：拍身搜查"
 date: 2018-01-01
 summary: ""
 tags: ["训练与教育","FTSU","班前点名培训"]

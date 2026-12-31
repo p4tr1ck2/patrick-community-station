@@ -1,5 +1,5 @@
 ---
-title: "DP 11 GND K-9 Bloodhound Squad Final"
+title: "部署期（DP）11：GND K-9 寻血猎犬小组"
 date: 2019-01-01
 summary: ""
 tags: ["训练与教育","FTSU","班前点名培训"]

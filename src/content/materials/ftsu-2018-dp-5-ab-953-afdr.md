@@ -1,5 +1,5 @@
 ---
-title: "DP 5 AB 953 AFDR"
+title: "部署期（DP）5：AB 953 扩展自动现场数据报告（AFDR）"
 date: 2018-01-01
 summary: ""
 tags: ["训练与教育","FTSU","班前点名培训"]

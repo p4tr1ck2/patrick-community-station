@@ -35,7 +35,7 @@ export const CATEGORY_ORDER: Partial<Record<LibrarySectionSlug, string[]>> = {
   'department-manual': ['2026 Q2', '2026 Q1', '2025 Q3', '2024 Q3', '历史版本'],
   'training-education': ['FTSU', '警校课程', '继续教育', '晋升考试'],
   'law-enforcement': ['交通与车辆', '巡逻与拦停', '逮捕、搜查与令状', '使用武力与战术'],
-  'investigation-justice': ['侦探行动', '特殊犯罪', '证据与财物', '辨认与访谈'],
+  'investigation-justice': ['警探行动', '特殊犯罪', '证据与财物', '辨认与访谈'],
   'oversight-complaints': ['内务与投诉'],
   'specialized-units': ['SWAT与Metro', 'K9', '航空与海事', '通信与无线电', '应急行动'],
   'admin-organization': ['组织架构', '制服装备', '人事', '行政制度'],

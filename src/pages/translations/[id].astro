@@ -73,24 +73,24 @@ const downloadName = `${data.title}.pdf`;
             <PdfCover src={data.pdf} alt={`${data.title} PDF 首页预览`} />
           </div>
           <div class="article-meta-row">
-            <span>Type</span>
+            <span>类型</span>
             <strong>译文 / PDF</strong>
           </div>
           <div class="article-meta-row">
-            <span>Published</span>
+            <span>发布</span>
             <strong><time datetime={data.date.toISOString()}>{formatDateShort(data.date)}</time></strong>
           </div>
           <div class="article-meta-row">
-            <span>Pages</span>
+            <span>页数</span>
             <strong>{data.pdfPages ? `${data.pdfPages} 页` : '见 PDF'}</strong>
           </div>
           <div class="article-meta-row">
-            <span>Language</span>
+            <span>语言</span>
             <strong>{data.language}</strong>
           </div>
           {data.updated && (
             <div class="article-meta-row">
-              <span>Updated</span>
+              <span>更新</span>
               <strong>{formatDateShort(data.updated)}</strong>
             </div>
           )}
@@ -101,7 +101,6 @@ const downloadName = `${data.title}.pdf`;
     <div class="translation-top">
       <details class="translation-panel expand-panel" open>
         <summary>
-          <span class="dash" aria-hidden="true"></span>
           <span class="expand-label">内容简介</span>
           <span class="expand-icon" aria-hidden="true"></span>
         </summary>
@@ -112,7 +111,6 @@ const downloadName = `${data.title}.pdf`;
 
       <details class="source-card expand-panel" open>
         <summary>
-          <span class="dash" aria-hidden="true"></span>
           <span class="expand-label">原文与授权</span>
           <span class="expand-icon" aria-hidden="true"></span>
         </summary>
@@ -179,24 +177,47 @@ const downloadName = `${data.title}.pdf`;
       </details>
     </div>
 
-    <PdfReader src={data.pdf} title={data.title} storageKey={url} filename={filename} />
-
-    <div class="reader-actions">
-      <a class="btn btn-primary" href={data.pdf} download={downloadName}>
-        <Icon name="download" size={17} />
-        下载 PDF
-        {data.pdfPages && <span style="opacity:.75;font-weight:500;">（{data.pdfPages} 页）</span>}
-      </a>
-      <a class="btn btn-outline" href={data.sourceUrl} target="_blank" rel="noopener noreferrer">
-        <Icon name="external-link" size={16} />
-        查看原文
-      </a>
-      {data.docx && (
-        <a class="btn btn-outline" href={data.docx} download>
-          <Icon name="download" size={16} />
-          Word 文档
+    <section class="doc-access" data-doc-access>
+      <div class="doc-access-info">
+        <span class="doc-access-icon" aria-hidden="true">
+          <Icon name="file-pdf" size={24} />
+        </span>
+        <div class="doc-access-text">
+          <strong>PDF 文档</strong>
+          {data.pdfPages && <span>{data.pdfPages} 页</span>}
+          <span>{data.language}</span>
+        </div>
+      </div>
+      <div class="doc-access-actions">
+        <button
+          class="btn btn-primary"
+          type="button"
+          data-reader-open
+          aria-expanded="false"
+          aria-controls="translation-reader-panel"
+        >
+          <Icon name="book-open" size={17} />
+          <span data-reader-label>在线阅读</span>
+        </button>
+        <a class="btn btn-outline" href={data.pdf} download={downloadName}>
+          <Icon name="download" size={17} />
+          下载文档
         </a>
-      )}
+        <a class="btn btn-outline" href={data.sourceUrl} target="_blank" rel="noopener noreferrer">
+          <Icon name="external-link" size={16} />
+          查看原文
+        </a>
+        {data.docx && (
+          <a class="btn btn-outline" href={data.docx} download>
+            <Icon name="download" size={16} />
+            Word 文档
+          </a>
+        )}
+      </div>
+    </section>
+
+    <div class="reader-panel" id="translation-reader-panel" data-reader-panel hidden>
+      <PdfReader src={data.pdf} title={data.title} storageKey={url} filename={filename} />
     </div>
 
     {
@@ -244,3 +265,30 @@ const downloadName = `${data.title}.pdf`;
     <Giscus />
   </div>
 </BaseLayout>
+
+<script>
+  import { initPdfReaders } from '../../scripts/pdf-reader';
+
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-reader-open]');
+  const panel = document.querySelector<HTMLElement>('[data-reader-panel]');
+  if (openBtn && panel) {
+    const label = openBtn.querySelector<HTMLElement>('[data-reader-label]');
+    const setOpen = (open: boolean, scroll: boolean) => {
+      panel.hidden = !open;
+      openBtn.setAttribute('aria-expanded', String(open));
+      if (label) label.textContent = open ? '收起阅读' : '在线阅读';
+      if (open) {
+        initPdfReaders();
+        if (scroll) {
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        }
+      }
+    };
+    openBtn.addEventListener('click', () => {
+      const willOpen = Boolean(panel.hidden);
+      setOpen(willOpen, willOpen);
+    });
+    if (/[#&?]page=\d+/.test(window.location.hash)) setOpen(true, false);
+  }
+</script>

@@ -5979,3 +5979,9 @@ html[data-theme="dark"] .search-page-form {
     font-size: 13px;
   }
 }
+
+/* Banner cover images */
+.hf-visual img.hf-cover {
+  height: auto;
+  object-fit: contain;
+}

@@ -10,7 +10,7 @@ import { formatDateShort, getAllPosts, getMaterials, getTranslations } from '../
 const [allPosts, translations, materials] = await Promise.all([getAllPosts(), getTranslations(), getMaterials()]);
 const recent = allPosts.slice(0, 6);
 
-// 首页大 Banner 优先展示 2026 Q2 部门手册
+// 首页大 Banner：2026 Q2 部门手册 + 精选资料
 const manual2026q2 = materials.filter((m) => m.section === 'department-manual' && m.category === '2026 Q2');
 const manualBanner = manual2026q2.find((m) => m.id.includes('vol0')) ?? manual2026q2[0];
 const fileRank = (title: string) => {
@@ -23,7 +23,77 @@ const fileRank = (title: string) => {
 const manualFiles = [...manual2026q2].sort(
   (a, b) => fileRank(a.title) - fileRank(b.title) || a.title.localeCompare(b.title, 'zh-Hans-CN', { numeric: true }),
 );
-const featuredSlides = translations.slice(0, 4);
+
+const detectiveManual = materials.find((m) => m.id === 'investigation-detective-operations-manual');
+const eogVol2 = materials.find((m) => m.id === 'eog-eog-vol-2');
+const uniformZh = translations.find((t) => t.id === 'lapd-uniform-personal-equipment-manual-zh');
+
+interface HeroSlide {
+  key: string;
+  href: string;
+  pdf?: string;
+  image?: string;
+  meta: string[];
+  title?: string;
+  titleLines?: [string, string];
+  orig?: string;
+  author: string;
+  cta: string;
+  ctaHref: string;
+}
+
+const heroSlides: HeroSlide[] = [];
+if (manualBanner) {
+  heroSlides.push({
+    key: 'manual',
+    href: manualBanner.url,
+    pdf: manualBanner.pdf,
+    meta: ['2026 年第二季度', `${manual2026q2.length} 份`, 'PDF'],
+    titleLines: ['洛杉矶警察局部门手册', '2026年第二季度版本'],
+    author: formatDateShort(manualBanner.date),
+    cta: `查看全部 ${manual2026q2.length} 份`,
+    ctaHref: '/materials/sections/department-manual/#cat-1',
+  });
+}
+if (detectiveManual) {
+  heroSlides.push({
+    key: 'detective',
+    href: detectiveManual.url,
+    image: '/images/banner/lapd-detective-operations-manual.jpg',
+    meta: ['调查与司法', '警探行动', 'PDF'],
+    title: detectiveManual.title,
+    orig: 'LAPD Detective Operations Manual',
+    author: `LAPD · ${formatDateShort(detectiveManual.added ?? detectiveManual.date)}`,
+    cta: '在线阅读',
+    ctaHref: detectiveManual.url,
+  });
+}
+if (eogVol2) {
+  heroSlides.push({
+    key: 'eog2',
+    href: eogVol2.url,
+    image: '/images/banner/eog-vol-2.jpg',
+    meta: ['专业单位', '应急行动', 'PDF'],
+    title: '应急行动指南（EOG）第2卷',
+    orig: 'Emergency Operations Guide · Volume 2',
+    author: `LAPD · ${formatDateShort(eogVol2.added ?? eogVol2.date)}`,
+    cta: '在线阅读',
+    ctaHref: eogVol2.url,
+  });
+}
+if (uniformZh) {
+  heroSlides.push({
+    key: 'uniform-zh',
+    href: uniformZh.url,
+    image: '/images/banner/lapd-uniform-personal-equipment-manual-zh.jpg',
+    meta: ['译文', '中文', `PDF · ${uniformZh.pdfPages ?? 179} 页`],
+    title: uniformZh.title,
+    orig: 'Uniform and Personal Equipment Specifications Manual',
+    author: `张晓（p4tr1ck）· ${formatDateShort(uniformZh.date)}`,
+    cta: '在线阅读',
+    ctaHref: uniformZh.url,
+  });
+}
 
 const quickLinks = [
   { href: '/translations/', icon: 'translate', label: '译文库' },
@@ -66,79 +136,86 @@ const quickLinks = [
   </div>
 
   {
-    manualBanner ? (
-      <section class="hero-feature-wrap" aria-label="LAPD 部门手册 2026 Q2">
-        <div class="container">
-          <div class="hero-feature">
-            <div class="hero-feature-topbar">
-              <span class="hf-label">部门手册</span>
-              <a class="link-more" href="/materials/sections/department-manual/#cat-1">
-                查看全部
-                <Icon name="arrow-right" size={15} />
-              </a>
-            </div>
-            <div class="hero-slider">
-              <article class="hero-feature-slide is-active">
-                <a class="hf-visual" href={manualBanner.url} aria-label={manualBanner.title}>
-                  {manualBanner.pdf && <PdfCover class="hf-cover" src={manualBanner.pdf} alt={manualBanner.title} />}
-                </a>
-                <div class="hf-info">
-                  <div class="hf-meta">
-                    <span>2026 年第二季度</span>
-                    <span>{manual2026q2.length} 份</span>
-                    <span>PDF</span>
-                  </div>
-                  <h2 class="hf-title">洛杉矶警察局部门手册<br />2026年第二季度版本</h2>
-                  <ol class="hf-files">
-                    {manualFiles.map((item) => (
-                      <li>
-                        <a href={item.url}>{item.title.split(' · ').pop()}</a>
-                      </li>
-                    ))}
-                  </ol>
-                  <div class="hf-foot">
-                    <span class="hf-author">{formatDateShort(manualBanner.date)}</span>
-                    <a class="dash-link" href="/materials/sections/department-manual/#cat-1">
-                      查看全部 {manual2026q2.length} 份
-                      <Icon name="arrow-right" size={15} />
-                    </a>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-    ) : featuredSlides.length > 0 && (
-      <section class="hero-feature-wrap" aria-label="精选译文">
+    heroSlides.length > 0 && (
+      <section class="hero-feature-wrap" aria-label="精选资料">
         <div class="container">
           <div class="hero-feature" data-hero-slider>
             <div class="hero-feature-topbar">
-              <span class="hf-label">精选译文</span>
-              {featuredSlides.length > 1 && (
+              <span class="hf-label">精选资料</span>
+              {heroSlides.length > 1 ? (
                 <button class="hero-pause" type="button" data-hero-pause aria-label="暂停轮播" title="暂停轮播" aria-pressed="false">
                   <span class="icon-pause"><Icon name="pause" size={15} /></span>
                   <span class="icon-play"><Icon name="play" size={15} /></span>
                 </button>
+              ) : (
+                <a class="link-more" href="/materials/">
+                  查看全部
+                  <Icon name="arrow-right" size={15} />
+                </a>
               )}
             </div>
             <div class="hero-slider">
-              {featuredSlides.map((post, index) => (
-                <article class:list={['hero-feature-slide', { 'is-active': index === 0 }]} data-hero-slide aria-hidden={index === 0 ? undefined : 'true'} inert={index !== 0 ? true : undefined}>
-                  <a class="hf-visual" href={post.url} aria-label={post.title}>
-                    {post.pdf && <PdfCover class="hf-cover" src={post.pdf} alt={post.title} />}
+              {heroSlides.map((slide, index) => (
+                <article
+                  class:list={['hero-feature-slide', { 'is-active': index === 0 }]}
+                  data-hero-slide
+                  aria-hidden={index === 0 ? undefined : 'true'}
+                  inert={index !== 0 ? true : undefined}
+                >
+                  <a
+                    class="hf-visual"
+                    href={slide.href}
+                    aria-label={slide.titleLines ? slide.titleLines.join(' ') : slide.title}
+                  >
+                    {slide.image ? (
+                      <img
+                        class="hf-cover"
+                        src={slide.image}
+                        alt={slide.titleLines ? slide.titleLines.join(' ') : (slide.title ?? '')}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : (
+                      slide.pdf && (
+                        <PdfCover
+                          class="hf-cover"
+                          src={slide.pdf}
+                          alt={slide.titleLines ? slide.titleLines.join(' ') : (slide.title ?? '')}
+                        />
+                      )
+                    )}
                   </a>
                   <div class="hf-info">
                     <div class="hf-meta">
-                      <span>PDF{post.pdfPages ? ` · ${post.pdfPages} 页` : ''}</span>
-                      <span>{formatDateShort(post.date)}</span>
+                      {slide.meta.map((item) => (
+                        <span>{item}</span>
+                      ))}
                     </div>
-                    <h2 class="hf-title">{post.title}</h2>
-                    {post.originalTitle && <p class="hf-orig">{post.originalTitle}</p>}
+                    <h2 class="hf-title">
+                      {slide.titleLines ? (
+                        <>
+                          {slide.titleLines[0]}
+                          <br />
+                          {slide.titleLines[1]}
+                        </>
+                      ) : (
+                        slide.title
+                      )}
+                    </h2>
+                    {slide.key === 'manual' && (
+                      <ol class="hf-files">
+                        {manualFiles.map((item) => (
+                          <li>
+                            <a href={item.url}>{item.title.split(' · ').pop()}</a>
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+                    {slide.orig && <p class="hf-orig">{slide.orig}</p>}
                     <div class="hf-foot">
-                      <span class="hf-author">{post.originalAuthor}</span>
-                      <a class="dash-link" href={post.url}>
-                        在线阅读
+                      <span class="hf-author">{slide.author}</span>
+                      <a class="dash-link" href={slide.ctaHref}>
+                        {slide.cta}
                         <Icon name="arrow-right" size={15} />
                       </a>
                     </div>
@@ -146,14 +223,22 @@ const quickLinks = [
                 </article>
               ))}
             </div>
-            {featuredSlides.length > 1 && (
+            {heroSlides.length > 1 && (
               <div class="hero-stage-bottom">
-                <div class="hero-dots" role="group" aria-label="切换译文">
-                  {featuredSlides.map((post, index) => (
-                    <button type="button" class:list={['hero-dot', { 'is-active': index === 0 }]} data-hero-dot aria-label={post.title} aria-current={index === 0 ? 'true' : 'false'} />
+                <div class="hero-dots" role="group" aria-label="切换精选内容">
+                  {heroSlides.map((slide, index) => (
+                    <button
+                      type="button"
+                      class:list={['hero-dot', { 'is-active': index === 0 }]}
+                      data-hero-dot
+                      aria-label={slide.titleLines ? slide.titleLines.join(' ') : (slide.title ?? '精选资料')}
+                      aria-current={index === 0 ? 'true' : 'false'}
+                    />
                   ))}
                 </div>
-                <span class="hero-counter" aria-hidden="true"><span data-hero-current>01</span> / {String(featuredSlides.length).padStart(2, '0')}</span>
+                <span class="hero-counter" aria-hidden="true">
+                  <span data-hero-current>01</span> / {String(heroSlides.length).padStart(2, '0')}
+                </span>
               </div>
             )}
           </div>

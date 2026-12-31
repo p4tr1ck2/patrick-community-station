@@ -5343,3 +5343,155 @@ html.search-open {
     font-size: 13.5px;
   }
 }
+
+/* ==========================================================================
+   v6: search motion, manual banner file list, group headings
+   ========================================================================== */
+.search-overlay {
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.search-overlay.is-open {
+  opacity: 1;
+}
+
+.search-dialog {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.985);
+  transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.search-overlay.is-open .search-dialog {
+  opacity: 1;
+  transform: none;
+}
+
+.hero-search-wrap .search-panel {
+  transform-origin: 50% 0;
+  animation: search-panel-in 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes search-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Home 2026 Q2 manual banner */
+.hf-info .hf-title {
+  font-size: clamp(1.45rem, 2.35vw, 1.95rem);
+  line-height: 1.35;
+  margin-bottom: 14px;
+}
+
+.hf-files {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(208, 218, 222, 0.2);
+}
+
+.hf-files li {
+  border-bottom: 1px solid rgba(208, 218, 222, 0.14);
+}
+
+.hf-files a {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 3px 0;
+  color: #d6e2e8;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 0.15s ease, padding-left 0.2s ease;
+}
+
+.hf-files a::before {
+  content: "·";
+  width: 14px;
+  flex: none;
+  color: #8fa6b3;
+  font-weight: 700;
+}
+
+.hf-files a:hover {
+  color: #7ddfff;
+  padding-left: 3px;
+}
+
+.hf-foot {
+  margin-top: auto;
+}
+
+/* Section sub-headings: plain larger Noto Sans, no dash decoration */
+.library-group-title {
+  gap: 9px;
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.library-group-title::before {
+  display: none;
+}
+
+.library-group-count {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+@media (max-width: 980px) {
+  .hero-slider {
+    height: 850px;
+  }
+
+  .hero-feature-slide {
+    grid-template-rows: 260px minmax(0, 1fr);
+  }
+
+  .hf-info {
+    padding-top: 22px;
+  }
+
+  .hf-info .hf-title {
+    font-size: 23px;
+    margin-bottom: 10px;
+  }
+
+  .hf-files a {
+    min-height: 27px;
+    font-size: 13.5px;
+    padding: 2px 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-slider {
+    height: 880px;
+  }
+
+  .hero-feature-slide {
+    grid-template-rows: 230px minmax(0, 1fr);
+  }
+
+  .hf-files a {
+    min-height: 25px;
+    font-size: 13px;
+  }
+}

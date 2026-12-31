@@ -13,6 +13,16 @@ const recent = allPosts.slice(0, 6);
 // 首页大 Banner 优先展示 2026 Q2 部门手册
 const manual2026q2 = materials.filter((m) => m.section === 'department-manual' && m.category === '2026 Q2');
 const manualBanner = manual2026q2.find((m) => m.id.includes('vol0')) ?? manual2026q2[0];
+const fileRank = (title: string) => {
+  if (/第 \d+ 卷/.test(title)) return 0;
+  if (title.includes('季度更新')) return 1;
+  if (title.endsWith('前言')) return 2;
+  if (title.endsWith('索引')) return 3;
+  return 4;
+};
+const manualFiles = [...manual2026q2].sort(
+  (a, b) => fileRank(a.title) - fileRank(b.title) || a.title.localeCompare(b.title, 'zh-Hans-CN', { numeric: true }),
+);
 const featuredSlides = translations.slice(0, 4);
 
 const quickLinks = [
@@ -58,7 +68,7 @@ const quickLinks = [
             <div class="hero-feature-topbar">
               <span class="hf-label">部门手册</span>
               <a class="link-more" href="/materials/sections/department-manual/#cat-1">
-                查看 2026 Q2
+                查看全部
                 <Icon name="arrow-right" size={15} />
               </a>
             </div>
@@ -69,15 +79,22 @@ const quickLinks = [
                 </a>
                 <div class="hf-info">
                   <div class="hf-meta">
-                    <span>2026 Q2</span>
+                    <span>2026 年第二季度</span>
                     <span>{manual2026q2.length} 份</span>
                     <span>PDF</span>
                   </div>
-                  <h2 class="hf-title">LAPD 部门手册 2026 Q2</h2>
+                  <h2 class="hf-title">洛杉矶警察局部门手册<br />2026年第二季度版本</h2>
+                  <ol class="hf-files">
+                    {manualFiles.map((item) => (
+                      <li>
+                        <a href={item.url}>{item.title.split(' · ').pop()}</a>
+                      </li>
+                    ))}
+                  </ol>
                   <div class="hf-foot">
                     <span class="hf-author">{formatDateShort(manualBanner.date)}</span>
-                    <a class="dash-link" href={manualBanner.url}>
-                      阅读第 0 卷
+                    <a class="dash-link" href="/materials/sections/department-manual/#cat-1">
+                      查看全部 {manual2026q2.length} 份
                       <Icon name="arrow-right" size={15} />
                     </a>
                   </div>

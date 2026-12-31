@@ -242,17 +242,31 @@ export function initSearch() {
   if (!controller) return;
 
   let lastTrigger: HTMLElement | null = null;
-  const close = () => {
+  let closeTimer: number | undefined;
+
+  const close = (immediate = false) => {
     if (overlay.hidden) return;
-    overlay.hidden = true;
+    window.clearTimeout(closeTimer);
     document.documentElement.classList.remove('search-open');
+    overlay.classList.remove('is-open');
     controller.hide();
+    if (immediate) {
+      overlay.hidden = true;
+    } else {
+      closeTimer = window.setTimeout(() => {
+        overlay.hidden = true;
+      }, 220);
+    }
     lastTrigger?.focus?.();
   };
+
   const open = (trigger: HTMLElement | null) => {
+    window.clearTimeout(closeTimer);
     lastTrigger = trigger;
     overlay.hidden = false;
     document.documentElement.classList.add('search-open');
+    // 下一帧再加 is-open，确保过渡从初始状态开始
+    requestAnimationFrame(() => overlay.classList.add('is-open'));
     controller.show();
     controller.ensure();
     controller.focus();
@@ -288,5 +302,5 @@ export function initSearch() {
     }
   });
 
-  window.addEventListener('pageshow', close);
+  window.addEventListener('pageshow', () => close(true));
 }

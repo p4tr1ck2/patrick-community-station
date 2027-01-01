@@ -42,7 +42,13 @@ const sourceHost = (() => {
 const downloadName = `${data.title}.pdf`;
 ---
 
-<BaseLayout title={data.title} description={data.summary || `译文：${data.title}`} type="article" publishedTime={data.date}>
+<BaseLayout
+  title={data.title}
+  description={data.summary || `译文：${data.title}`}
+  type="article"
+  publishedTime={data.date}
+  preconnect={data.pdf && /^https?:\/\//.test(data.pdf) ? [new URL(data.pdf).origin] : undefined}
+>
   <div class="reading-progress" data-reading-progress aria-hidden="true"><span></span></div>
 
   <div class="container translation-page">

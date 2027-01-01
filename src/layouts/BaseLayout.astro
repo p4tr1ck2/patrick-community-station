@@ -16,6 +16,8 @@ interface Props {
   type?: 'website' | 'article';
   publishedTime?: Date;
   noindex?: boolean;
+  /** 需要提前建立连接的第三方源（如 R2 PDF 存储） */
+  preconnect?: string[];
 }
 
 const {
@@ -24,6 +26,7 @@ const {
   type = 'website',
   publishedTime,
   noindex = false,
+  preconnect = [],
 } = Astro.props;
 
 const fullTitle = title === SITE.title ? title : `${title} · ${SITE.name}`;
@@ -40,6 +43,9 @@ const canonical = new URL(Astro.url.pathname, siteOrigin).href;
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonical} />
+    {preconnect.map((href) => (
+      <link rel="preconnect" href={href} crossorigin />
+    ))}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />

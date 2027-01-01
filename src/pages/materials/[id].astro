@@ -37,7 +37,13 @@ const downloadAttrs = downloadIsExternal
   : { download: downloadName };
 ---
 
-<BaseLayout title={data.title} description={data.summary || data.title} type="article" publishedTime={data.date}>
+<BaseLayout
+  title={data.title}
+  description={data.summary || data.title}
+  type="article"
+  publishedTime={data.date}
+  preconnect={data.pdf && /^https?:\/\//.test(data.pdf) ? [new URL(data.pdf).origin] : undefined}
+>
   <div class="container translation-page">
     <header class="article-head">
       <nav class="crumbs" aria-label="面包屑">

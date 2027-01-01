@@ -70,7 +70,7 @@ export async function onRequest(context: Context): Promise<Response> {
   const url = new URL(request.url);
   const path = (url.searchParams.get('path') ?? '').trim();
 
-  if (!/^\/materials\/[A-Za-z0-9._-]+$/.test(path) || path.length > 240) {
+  if (!/^\/materials\/[A-Za-z0-9._-]+\/?$/.test(path) || path.length > 240) {
     return json({ error: 'invalid path' }, 400);
   }
   if (!env.DB) {

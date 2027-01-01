@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import PostList from '../components/PostList.astro';
 import TranslationCard from '../components/TranslationCard.astro';
-import PdfCover from '../components/PdfCover.astro';
 import { SITE } from '../config';
 import { formatDateShort, getAllPosts, getMaterials, getTranslations } from '../lib/posts';
 
@@ -31,7 +30,6 @@ const uniformZh = translations.find((t) => t.id === 'lapd-uniform-personal-equip
 interface HeroSlide {
   key: string;
   href: string;
-  pdf?: string;
   image?: string;
   meta: string[];
   title?: string;
@@ -47,7 +45,7 @@ if (manualBanner) {
   heroSlides.push({
     key: 'manual',
     href: manualBanner.url,
-    pdf: manualBanner.pdf,
+    image: '/images/banner/dept-manual-2026q2-vol0.jpg',
     meta: ['2026 年第二季度', `${manual2026q2.length} 份`, 'PDF'],
     titleLines: ['洛杉矶警察局部门手册', '2026年第二季度版本'],
     author: formatDateShort(manualBanner.date),
@@ -167,23 +165,14 @@ const quickLinks = [
                     href={slide.href}
                     aria-label={slide.titleLines ? slide.titleLines.join(' ') : slide.title}
                   >
-                    {slide.image ? (
-                      <img
-                        class="hf-cover"
-                        src={slide.image}
-                        alt={slide.titleLines ? slide.titleLines.join(' ') : (slide.title ?? '')}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    ) : (
-                      slide.pdf && (
-                        <PdfCover
-                          class="hf-cover"
-                          src={slide.pdf}
-                          alt={slide.titleLines ? slide.titleLines.join(' ') : (slide.title ?? '')}
-                        />
-                      )
-                    )}
+                    <img
+                      class="hf-cover"
+                      src={slide.image}
+                      alt={slide.titleLines ? slide.titleLines.join(' ') : (slide.title ?? '')}
+                      loading="eager"
+                      decoding="async"
+                      fetchpriority="high"
+                    />
                   </a>
                   <div class="hf-info">
                     <div class="hf-meta">

@@ -22,12 +22,16 @@ const delay = typeof index === 'number' ? Math.min(index, 5) * 70 : 0;
   style={reveal ? `--reveal-delay: ${delay}ms` : undefined}
 >
   <div class="tc-cover">
-    {post.pdf && (
-      <PdfCover
-        src={post.pdf}
-        alt={`${post.title} PDF 首页预览`}
-        style={reveal ? `view-transition-name: vt-cover-${post.id}` : undefined}
-      />
+    {post.cover ? (
+      <img class="tc-cover-img" src={post.cover} alt={`${post.title} 封面`} loading="lazy" decoding="async" />
+    ) : (
+      post.pdf && (
+        <PdfCover
+          src={post.pdf}
+          alt={`${post.title} PDF 首页预览`}
+          style={reveal ? `view-transition-name: vt-cover-${post.id}` : undefined}
+        />
+      )
     )}
     <span class="tc-pages">PDF{post.pdfPages ? ` · ${post.pdfPages} 页` : ''}</span>
   </div>

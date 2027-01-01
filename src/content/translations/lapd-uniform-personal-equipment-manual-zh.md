@@ -7,6 +7,7 @@ featured: true
 draft: false
 pdf: "/pdfs/translations/lapd-uniform-personal-equipment-manual-zh.pdf"
 pdfPages: 179
+cover: "/images/banner/lapd-uniform-personal-equipment-manual-zh.jpg"
 originalTitle: "Uniform and Personal Equipment Specifications Manual (November 2002)"
 originalAuthor: "洛杉矶警察局（LAPD）"
 sourceName: "洛杉矶警察局（LAPD）"

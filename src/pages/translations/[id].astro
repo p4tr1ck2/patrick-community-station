@@ -70,7 +70,11 @@ const downloadName = `${data.title}.pdf`;
 
         <aside class="article-meta-block" aria-label="译文信息">
           <div class="detail-cover" style={`view-transition-name: vt-cover-${entry.id}`}>
-            <PdfCover src={data.pdf} alt={`${data.title} PDF 首页预览`} />
+            {data.cover ? (
+              <img class="detail-cover-img" src={data.cover} alt={`${data.title} 封面`} loading="eager" decoding="async" />
+            ) : (
+              <PdfCover src={data.pdf} alt={`${data.title} PDF 首页预览`} />
+            )}
           </div>
           <div class="article-meta-row">
             <span>类型</span>

@@ -5985,3 +5985,24 @@ html[data-theme="dark"] .search-page-form {
   height: auto;
   object-fit: contain;
 }
+
+/* Static cover images */
+.tc-cover .tc-cover-img {
+  width: 158px;
+  height: auto;
+  max-height: 238px;
+  object-fit: contain;
+  box-shadow: 0 16px 34px -14px rgba(5, 41, 66, 0.45), 0 2px 5px rgba(5, 41, 66, 0.12);
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease;
+}
+
+.translation-card:hover .tc-cover .tc-cover-img {
+  transform: translateY(-4px) rotate(-1deg);
+  box-shadow: 0 22px 38px -16px rgba(5, 41, 66, 0.55);
+}
+
+.detail-cover-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

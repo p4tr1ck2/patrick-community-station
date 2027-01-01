@@ -29,6 +29,8 @@ const translations = defineCollection({
     pdf: z.string().regex(/^\/.*\.pdf$/i, 'pdf 必须是以 / 开头的 .pdf 路径'),
     /** PDF 页数（仅用于列表展示，阅读器会读取真实页数） */
     pdfPages: z.number().int().positive().optional(),
+    /** 可选静态封面图路径（不填则用 PDF.js 渲染首页） */
+    cover: z.string().optional(),
     /** 原文信息 */
     originalTitle: z.string(),
     originalAuthor: z.string(),

@@ -23,6 +23,8 @@ export interface PostItem {
   /** 译文 / 资料可能带 PDF */
   pdf?: string;
   pdfPages?: number;
+  /** 静态封面图 */
+  cover?: string;
   originalTitle?: string;
   originalAuthor?: string;
   language?: string;
@@ -67,6 +69,7 @@ function toTranslation(entry: TranslationEntry): PostItem {
     entry,
     pdf: entry.data.pdf,
     pdfPages: entry.data.pdfPages,
+    cover: entry.data.cover,
     originalTitle: entry.data.originalTitle,
     originalAuthor: entry.data.originalAuthor,
     language: entry.data.language,

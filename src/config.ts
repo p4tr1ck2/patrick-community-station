@@ -8,7 +8,7 @@ export const SITE = {
   title: 'Patrick Community Station',
   description: 'Patrick Community Station',
   /** 部署后改成你的正式域名（不带结尾斜杠），用于 canonical / sitemap / RSS */
-  url: 'https://patrick-community-station.pages.dev',
+  url: 'https://p4tr1ck.cn',
   /** 作者 / 笔名 */
   author: '张晓',
   /** 账号 ID（仅在需要时使用） */

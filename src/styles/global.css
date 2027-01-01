@@ -5458,15 +5458,23 @@ html.search-open {
 
 @media (max-width: 980px) {
   .hero-slider {
-    height: 850px;
+    height: 520px;
   }
 
   .hero-feature-slide {
-    grid-template-rows: 260px minmax(0, 1fr);
+    grid-template-rows: 240px minmax(0, 1fr);
+  }
+
+  .hf-visual {
+    padding: 16px;
+  }
+
+  .hf-cover {
+    width: min(170px, 44%);
   }
 
   .hf-info {
-    padding-top: 22px;
+    padding: 22px 24px 20px;
   }
 
   .hf-info .hf-title {
@@ -5474,25 +5482,31 @@ html.search-open {
     margin-bottom: 10px;
   }
 
-  .hf-files a {
-    min-height: 27px;
-    font-size: 13.5px;
-    padding: 2px 0;
+  /* 手机 / 平板不展示长章节目录，只在电脑端保留 */
+  .hf-files {
+    display: none;
   }
 }
 
 @media (max-width: 560px) {
   .hero-slider {
-    height: 880px;
+    height: 460px;
   }
 
   .hero-feature-slide {
-    grid-template-rows: 230px minmax(0, 1fr);
+    grid-template-rows: 190px minmax(0, 1fr);
   }
 
-  .hf-files a {
-    min-height: 25px;
-    font-size: 13px;
+  .hf-visual {
+    padding: 8px 12px;
+  }
+
+  .hf-cover {
+    width: min(132px, 36%);
+  }
+
+  .hf-info {
+    padding: 20px 20px 18px;
   }
 }
 

@@ -26,6 +26,7 @@ const manualFiles = [...manual2026q2].sort(
 const detectiveManual = materials.find((m) => m.id === 'investigation-detective-operations-manual');
 const eogVol2 = materials.find((m) => m.id === 'eog-eog-vol-2');
 const uniformZh = translations.find((t) => t.id === 'lapd-uniform-personal-equipment-manual-zh');
+const ftoZh = translations.find((t) => t.id === 'lapd-fto-training-manual-zh');
 
 interface HeroSlide {
   key: string;
@@ -90,6 +91,19 @@ if (uniformZh) {
     author: `张晓（p4tr1ck）· ${formatDateShort(uniformZh.date)}`,
     cta: '在线阅读',
     ctaHref: uniformZh.url,
+  });
+}
+if (ftoZh) {
+  heroSlides.push({
+    key: 'fto-zh',
+    href: ftoZh.url,
+    image: '/images/banner/lapd-fto-training-manual-zh.jpg',
+    meta: ['译文', '中文', `PDF · ${ftoZh.pdfPages ?? 112} 页`],
+    titleLines: ['LAPD 实地训练官培训手册', '（选译本）'],
+    orig: 'Field Training Manual · 2019',
+    author: `张晓（p4tr1ck）· ${formatDateShort(ftoZh.date)}`,
+    cta: '在线阅读',
+    ctaHref: ftoZh.url,
   });
 }
 
